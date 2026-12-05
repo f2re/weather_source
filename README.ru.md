@@ -14,11 +14,13 @@
 
 Для человека:
 
+- [`README_WIS2_RU.md`](README_WIS2_RU.md) — скачать и установить приёмник российских моделей, получить первое поле и включить постоянный приём на Linux или Windows/WSL.
 - 🇷🇺 [`docs/sources/index.ru.md`](docs/sources/index.ru.md) — полный русский каталог всех источников.
 - 🇬🇧 [`docs/sources/index.en.md`](docs/sources/index.en.md) — полный английский каталог.
 - 🌍 [`docs/sources/index.md`](docs/sources/index.md) — двуязычный обзор, уровни приоритета и категории.
 - 📄 `docs/sources/generated/<id>.md` — подробная карточка каждого источника: русский раздел первый и самодостаточный, английский — второй.
 - 🛰️ [`docs/sources/wmo-wis2.md`](docs/sources/wmo-wis2.md) — практическое руководство по WIS2.
+- [`docs/sources/russian-models.md`](docs/sources/russian-models.md) — ПЛАВ, ансамблевый ПЛАВ, ICON-Ru, российские архивы и проверенный приёмник WIS2.
 - 🎈 [`docs/sources/aerology.md`](docs/sources/aerology.md) — аэрология и вертикальные профили.
 - 🌡️ [`docs/sources/noaa-observations.md`](docs/sources/noaa-observations.md) — иерархия наблюдений NOAA/NCEP/NCEI: NWS API, MADIS, GHCNh/GHCNd, USCRN и PREPBUFR.
 - 🤖 [`docs/agent-guide.md`](docs/agent-guide.md) — правила поиска и выбора для ИИ-агентов.
@@ -48,7 +50,7 @@
 | 🛰️ Спутники | EUMETSAT, NOAA/NODD, NASA Earthdata/LANCE, JAXA | NetCDF, HDF5, BUFR, GeoTIFF | Data Store/API, S3, HTTPS |
 | ⚡ Молнии | GOES GLM, MTG LI и отдельно помеченные ограниченные/общественные сети | NetCDF/HDF5/BUFR | object storage / Data Store |
 | 🌊 Океан/буи | Copernicus Marine, NDBC, Argo | NetCDF, CSV, JSON | HTTPS/API/object storage |
-| 🧠 Модели/ансамбли | ECMWF Open Data, NOMADS/NODD, DWD, Météo-France, ECCC, JMA | GRIB2, NetCDF | HTTPS/S3/API |
+| 🧠 Модели/ансамбли | ПЛАВ/EnSL-AV, ICON-Ru, ECMWF Open Data, NOMADS/NODD, DWD, Météo-France, ECCC, JMA | GRIB2, NetCDF | WIS2 MQTT+HTTP(S), HTTPS/S3/API |
 | 🗃️ Архивы/климат | GHCNh, GHCNd, USCRN, NCEI, CDS/ERA5, IGRA, национальные архивы | PSV/Parquet, CSV, text, NetCDF, GRIB, BUFR | HTTPS/API/bulk-файлы |
 
 ## Правила выбора для оперативной системы
@@ -85,7 +87,7 @@ YAML остаётся источником истины, но человекоч
 ## Локальная проверка
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt -r requirements-wis2.txt
 python scripts/validate_catalog.py
 python scripts/catalog_docs.py --write
 python scripts/catalog_docs.py --verify

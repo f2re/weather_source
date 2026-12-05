@@ -1131,6 +1131,284 @@
     {
       "access_level": "open",
       "automation": "high",
+      "card": "docs/sources/generated/ru-hmc-plav-wis2.md",
+      "categories": [
+        "nwp",
+        "forecast",
+        "russian-models"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2",
+        "WIS2-Notification-Message",
+        "WCMP2"
+      ],
+      "id": "ru-hmc-plav-wis2",
+      "name": {
+        "en": "PLAV / SL-AV deterministic forecasts via WIS2",
+        "ru": "ПЛАВ / SL-AV — детерминированные прогнозы через WIS2"
+      },
+      "official": true,
+      "operational": true,
+      "protocols": [
+        "wis2",
+        "mqtt",
+        "https",
+        "http",
+        "ogc-api"
+      ],
+      "provider": "Roshydromet / Hydrometcentre of Russia / WMC Moscow",
+      "reliability": "high",
+      "summary": {
+        "en": "Global medium-range forecast fields from the Russian SLAV10 system, identified by an exact WIS2 metadata record.",
+        "ru": "Глобальные среднесрочные прогностические поля российской системы ПЛАВ10 с точным идентификатором набора WIS2."
+      },
+      "tier": "primary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
+      "card": "docs/sources/generated/ru-hmc-enslav-wis2.md",
+      "categories": [
+        "nwp",
+        "ensemble",
+        "forecast",
+        "russian-models"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2",
+        "WIS2-Notification-Message",
+        "WCMP2"
+      ],
+      "id": "ru-hmc-enslav-wis2",
+      "name": {
+        "en": "EnSL-AV / SLAV20 ensemble products via WIS2",
+        "ru": "EnSL-AV / ПЛАВ20 — ансамблевая продукция через WIS2"
+      },
+      "official": true,
+      "operational": true,
+      "protocols": [
+        "wis2",
+        "mqtt",
+        "http",
+        "https",
+        "ogc-api"
+      ],
+      "provider": "Roshydromet / Hydrometcentre of Russia / WMC Moscow",
+      "reliability": "high",
+      "summary": {
+        "en": "Probabilities, percentiles, ensemble means and spread from the Russian medium-range SLAV20 system.",
+        "ru": "Вероятности, квантили, средние по ансамблю и разброс среднесрочных прогнозов российской системы ПЛАВ20."
+      },
+      "tier": "primary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
+      "card": "docs/sources/generated/ru-hmc-icon-wis2.md",
+      "categories": [
+        "nwp",
+        "forecast",
+        "russian-models",
+        "regional"
+      ],
+      "coverage": "Northern Eurasia; WIS2 exchange grid 0.25 x 0.25 degrees",
+      "formats": [
+        "GRIB2",
+        "WIS2-Notification-Message",
+        "WCMP2"
+      ],
+      "id": "ru-hmc-icon-wis2",
+      "name": {
+        "en": "Russian ICON-Ru regional forecasts via WIS2",
+        "ru": "ICON-Ru — региональные расчёты Росгидромета через WIS2"
+      },
+      "official": true,
+      "operational": true,
+      "protocols": [
+        "wis2",
+        "mqtt",
+        "http",
+        "https",
+        "ogc-api"
+      ],
+      "provider": "Roshydromet / Hydrometcentre of Russia / WIPPS DC Moscow",
+      "reliability": "high",
+      "summary": {
+        "en": "Forecast GRIB fields from the Russian ICON-Ru13/6N29 configuration for northern Eurasia.",
+        "ru": "Прогностические поля GRIB российской конфигурации ICON-Ru13/6N29 для Северной Евразии."
+      },
+      "tier": "primary"
+    },
+    {
+      "access_level": "registration",
+      "automation": "high",
+      "card": "docs/sources/generated/ru-hmcr-s2s-ecds.md",
+      "categories": [
+        "nwp",
+        "ensemble",
+        "archive",
+        "climate",
+        "russian-models"
+      ],
+      "coverage": "Global; archived atmospheric grid 1.5 x 1.5 degrees",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "ru-hmcr-s2s-ecds",
+      "name": {
+        "en": "HMCR SL-AV subseasonal forecasts and reforecasts in ECDS",
+        "ru": "Архив внутрисезонных прогнозов и рефоркастов ПЛАВ HMCR в ECDS"
+      },
+      "official": true,
+      "operational": true,
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "provider": "Hydrometcentre of Russia (HMCR/RUMS), distributed by ECMWF",
+      "reliability": "high",
+      "summary": {
+        "en": "Russian HMCR/RUMS contribution to S2S, with delayed forecasts and historical reforecasts in GRIB2.",
+        "ru": "Российская продукция HMCR/RUMS в S2S: прогнозы с задержкой открытого доступа и ретроспективные прогнозы в GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "unverified",
+      "automation": "medium",
+      "card": "docs/sources/generated/ru-neacc-plav-ggo-seasonal.md",
+      "categories": [
+        "nwp",
+        "climate",
+        "archive",
+        "russian-models"
+      ],
+      "coverage": "Global; published 144 x 73 point latitude-longitude fields",
+      "formats": [
+        "binary-grid"
+      ],
+      "id": "ru-neacc-plav-ggo-seasonal",
+      "name": {
+        "en": "NEACC seasonal PLAV and GGO forecast archive",
+        "ru": "СЕАКЦ — архив сезонных прогнозов ПЛАВ и ГГО"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "North Eurasia Climate Centre / Roshydromet (SEAKC/NEACC)",
+      "reliability": "medium",
+      "summary": {
+        "en": "Officially described global seasonal anomaly and tercile-probability fields; current file access needs verification.",
+        "ru": "Официально описанный архив глобальных сезонных аномалий и терцильных вероятностей; текущая загрузка файлов требует проверки."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "unverified",
+      "automation": "medium",
+      "card": "docs/sources/generated/ru-neacc-inm-hindcasts.md",
+      "categories": [
+        "climate",
+        "archive",
+        "russian-models"
+      ],
+      "coverage": "Global; archive pages describe 144 x 73 point fields",
+      "formats": [
+        "text-grid"
+      ],
+      "id": "ru-neacc-inm-hindcasts",
+      "name": {
+        "en": "NEACC INM seasonal hindcasts and decadal forecasts",
+        "ru": "СЕАКЦ — сезонные рефоркасты и десятилетние прогнозы ИВМ РАН"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "Institute of Numerical Mathematics RAS / North Eurasia Climate Centre",
+      "reliability": "medium",
+      "summary": {
+        "en": "Official descriptions of Russian INM global climate-model fields in text-grid archives.",
+        "ru": "Официально описанные архивы глобальных полей российской климатической модели ИВМ РАН в текстовой записи."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "unverified",
+      "automation": "medium",
+      "card": "docs/sources/generated/ru-hmc-legacy-grib.md",
+      "categories": [
+        "nwp",
+        "forecast",
+        "archive",
+        "russian-models"
+      ],
+      "coverage": "Northern and southern hemispheres, as labelled by the source",
+      "formats": [
+        "GRIB"
+      ],
+      "id": "ru-hmc-legacy-grib",
+      "name": {
+        "en": "Legacy Hydrometcentre hemispheric GRIB export",
+        "ru": "Прежний экспорт полусферных прогнозов Гидрометцентра в GRIB"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "http"
+      ],
+      "provider": "Hydrometcentre of Russia / Roshydromet",
+      "reliability": "low",
+      "summary": {
+        "en": "Official weekly link matrix for northern/southern hemisphere GRIB files; current model identity and freshness are unverified.",
+        "ru": "Официальная недельная матрица ссылок на GRIB северного и южного полушарий; актуальная модель и свежесть файлов не установлены."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
+      "card": "docs/sources/generated/ru-hmc-plav-dwd-gts.md",
+      "categories": [
+        "nwp",
+        "forecast",
+        "russian-models"
+      ],
+      "coverage": "Global hemispheric exchange product; observed GRIB grid 1.5 degrees",
+      "formats": [
+        "GRIB1",
+        "WIS2-Notification-Message"
+      ],
+      "id": "ru-hmc-plav-dwd-gts",
+      "name": {
+        "en": "Selected Russian SL-AV GTS products through DWD WIS2 gateway",
+        "ru": "Отдельные продукты ПЛАВ через шлюз DWD GTS–WIS2"
+      },
+      "official": true,
+      "operational": true,
+      "protocols": [
+        "wis2",
+        "mqtt",
+        "https",
+        "ogc-api"
+      ],
+      "provider": "Hydrometcentre of Russia; WIS2 gateway operated by Deutscher Wetterdienst",
+      "reliability": "medium",
+      "summary": {
+        "en": "A verified alternative for the specific Russian HHXB85RUMS forecast bulletin, delivered from DWD over HTTPS.",
+        "ru": "Проверенный дополнительный канал конкретного российского прогностического бюллетеня HHXB85RUMS с загрузкой по HTTPS с DWD."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
       "card": "docs/sources/generated/noaa-nexrad.md",
       "categories": [
         "radar",

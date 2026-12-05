@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-12-05",
+  "discovery": {
+    "url": "https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items?f=json&q=roshydromet&limit=100",
+    "number_matched": 12,
+    "number_returned": 12,
+    "next_links": [],
+    "datasets": [
+      {
+        "metadata_id": "urn:wmo:md:ru-roshydromet:wmc-moscow.forecast.medium-range.deterministic.global.sl-av",
+        "title": "Hydrometcentre of Russia global medium-range deterministic forecast",
+        "data_policy": "core",
+        "centre_id": "ru-roshydromet",
+        "cache_topic": "cache/a/wis2/ru-roshydromet/data/core/weather/prediction/forecast/medium-range/deterministic/global",
+        "origin_topic": "origin/a/wis2/ru-roshydromet/data/core/weather/prediction/forecast/medium-range/deterministic/global",
+        "broker_urls": [
+          "mqtts://everyone:everyone@gb.wis.cma.cn:8883",
+          "mqtts://everyone:everyone@globalbroker.meteo.fr:8883",
+          "mqtts://everyone:everyone@globalbroker.inmet.gov.br:8883",
+          "mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883"
+        ]
+      },
+      {
+        "metadata_id": "urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av",
+        "title": "Hydrometcentre of Russia global medium-range deterministic forecast.",
+        "data_policy": "core",
+        "centre_id": "ru-roshydromet-wmc",
+        "cache_topic": "cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/deterministic/global",
+        "origin_topic": "origin/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/deterministic/global",
+        "broker_urls": [
+          "mqtts://everyone:everyone@gb.wis.cma.cn:8883",
+          "mqtts://everyone:everyone@globalbroker.meteo.fr:8883",
+          "mqtts://everyone:everyone@globalbroker.inmet.gov.br:8883",
+          "mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883"
+        ]
+      },
+      {
+        "metadata_id": "urn:wmo:md:ru-roshydromet:wipps-dc.forecast.short-range.deterministic.limited-area.icon",
+        "title": "Limited-Area Deterministic Numerical Weather Prediction System of the WIPPS DC Moscow, Russian Federation",
+        "data_policy": "core",
+        "centre_id": "ru-roshydromet",
+        "cache_topic": "cache/a/wis2/ru-roshydromet/data/core/weather/prediction/forecast/short-range/deterministic/limited-area",
+        "origin_topic": "origin/a/wis2/ru-roshydromet/data/core/weather/prediction/forecast/short-range/deterministic/limited-area",
+        "broker_urls": [
+          "mqtts://everyone:everyone@gb.wis.cma.cn:8883",
+          "mqtts://everyone:everyone@globalbroker.meteo.fr:8883",
+          "mqtts://everyone:everyone@globalbroker.inmet.gov.br:8883",
+          "mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883"
+        ]
+      },
+      {
+        "metadata_id": "urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av",
+        "title": "Hydrometcentre of Russia global medium-range ensemble forecast.",
+        "data_policy": "core",
+        "centre_id": "ru-roshydromet-wmc",
+        "cache_topic": "cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/probabilistic/global",
+        "origin_topic": "origin/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/probabilistic/global",
+        "broker_urls": [
+          "mqtts://everyone:everyone@gb.wis.cma.cn:8883",
+          "mqtts://everyone:everyone@globalbroker.meteo.fr:8883",
+          "mqtts://everyone:everyone@globalbroker.inmet.gov.br:8883",
+          "mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883"
+        ]
+      },
+      {
+        "metadata_id": "urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon",
+        "title": "Limited-Area Deterministic Numerical Weather Prediction System of the WIPPS DC Moscow, Russian Federation.",
+        "data_policy": "core",
+        "centre_id": "ru-roshydromet-ladnwp",
+        "cache_topic": "cache/a/wis2/ru-roshydromet-ladnwp/data/core/weather/prediction/forecast/short-range/deterministic/limited-area",
+        "origin_topic": "origin/a/wis2/ru-roshydromet-ladnwp/data/core/weather/prediction/forecast/short-range/deterministic/limited-area",
+        "broker_urls": [
+          "mqtts://everyone:everyone@gb.wis.cma.cn:8883",
+          "mqtts://everyone:everyone@globalbroker.meteo.fr:8883",
+          "mqtts://everyone:everyone@globalbroker.inmet.gov.br:8883",
+          "mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883"
+        ]
+      }
+    ]
+  },
+  "download_receipts": [
+    {
+      "name": "slav-det",
+      "checked_at": "2026-12-05T12:47:54.379869+00:00",
+      "url": "http://wis2box.mecom.ru/data/2026-12-05/wis/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av/wmc-moscow_v_pl_500_ins_det_2026120500_063.grib2",
+      "notification_id": "39d98b31-86c6-4ec8-ade6-120161f36d7e",
+      "metadata_id": "urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av",
+      "data_id": "ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av/wmc-moscow_v_pl_500_ins_det_2026120500_063",
+      "pubtime": "2026-12-05T09:30:42Z",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 520019,
+      "magic": "GRIB",
+      "sha512_base64": "uIh7sk/g7NO3Ey30IstJHhJTd9MqPm4Dmp23lDNnguNlc1IymHj9/N4p4EguRMaHFZC7mWgBVfRKQfYbIrK1qQ==",
+      "integrity_match": true,
+      "length_match": true,
+      "grib_messages": [
+        {
+          "edition": 2,
+          "centre": "rums",
+          "subCentre": 0,
+          "generatingProcessIdentifier": 144,
+          "typeOfGeneratingProcess": 4,
+          "typeOfProcessedData": "af",
+          "productDefinitionTemplateNumber": 0,
+          "dataDate": 20261205,
+          "dataTime": 0,
+          "validityDate": 20261207,
+          "validityTime": 1500,
+          "stepType": "instant",
+          "stepRange": "63",
+          "forecastTime": 63,
+          "shortName": "v",
+          "name": "V component of wind",
+          "typeOfLevel": "isobaricInhPa",
+          "level": 500,
+          "Ni": 720,
+          "Nj": 361,
+          "gridType": "regular_ll",
+          "latitudeOfFirstGridPointInDegrees": -90.0,
+          "longitudeOfFirstGridPointInDegrees": 0.0,
+          "latitudeOfLastGridPointInDegrees": 90.0,
+          "longitudeOfLastGridPointInDegrees": 359.5,
+          "iDirectionIncrementInDegrees": 0.5,
+          "jDirectionIncrementInDegrees": 0.5,
+          "numberOfValues": 259920,
+          "centre_code": 4
+        }
+      ]
+    },
+    {
+      "name": "slav-ens",
+      "checked_at": "2026-12-05T12:47:54.380612+00:00",
+      "url": "http://wis2box.mecom.ru/data/2026-12-05/wis/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av/wmc-moscow-geps_wind_pl_250_ins_ef_max_0_2026120500_003.grib2",
+      "notification_id": "3d9eafac-8e17-4847-b5f3-9a612ad3f5f3",
+      "metadata_id": "urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av",
+      "data_id": "ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av/wmc-moscow-geps_wind_pl_250_ins_ef_max_0_2026120500_003",
+      "pubtime": "2026-12-05T09:11:18Z",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 520021,
+      "magic": "GRIB",
+      "sha512_base64": "ExAebBjyGw0YmjFlEZFTJN9uSAybyZTWu9gWIngxcLo6IfvvRUDHRqmE65x9pq8Ktpr1Wzl/Yn2969LFKhl+UQ==",
+      "integrity_match": true,
+      "length_match": true,
+      "grib_messages": [
+        {
+          "edition": 2,
+          "centre": "rums",
+          "subCentre": 0,
+          "generatingProcessIdentifier": 144,
+          "typeOfGeneratingProcess": 4,
+          "typeOfProcessedData": "cp",
+          "productDefinitionTemplateNumber": 2,
+          "dataDate": 20261205,
+          "dataTime": 0,
+          "validityDate": 20261205,
+          "validityTime": 300,
+          "stepType": "instant",
+          "stepRange": "3",
+          "forecastTime": 3,
+          "shortName": "ws",
+          "name": "Wind speed",
+          "typeOfLevel": "isobaricInhPa",
+          "level": 250,
+          "Ni": 720,
+          "Nj": 361,
+          "gridType": "regular_ll",
+          "latitudeOfFirstGridPointInDegrees": -90.0,
+          "longitudeOfFirstGridPointInDegrees": 0.0,
+          "latitudeOfLastGridPointInDegrees": 90.0,
+          "longitudeOfLastGridPointInDegrees": 359.5,
+          "iDirectionIncrementInDegrees": 0.5,
+          "jDirectionIncrementInDegrees": 0.5,
+          "numberOfValues": 259920,
+          "centre_code": 4
+        }
+      ]
+    },
+    {
+      "name": "icon-ru",
+      "checked_at": "2026-12-05T12:47:54.381215+00:00",
+      "url": "http://wis2box.mecom.ru/data/2026-12-05/wis/urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon/A_YIRV98RUWC050000_C_RUMS_20261205000000.grib2",
+      "notification_id": "c8af3fad-eb1a-4b14-ad0b-30d24ddba793",
+      "metadata_id": "urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon",
+      "data_id": "ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon/A_YIRV98RUWC050000_C_RUMS_20261205000000",
+      "pubtime": "2026-12-05T04:21:03Z",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 204372,
+      "magic": "\u0001\r\r\n",
+      "sha512_base64": "26R2i+bUyYS710uNlFHs5juJ8TbnQNqADfqPYBRelHoZnsAjkuQW28twFoCVkNg+FUgEfyFCr7Gusy4FSoBKmw==",
+      "integrity_match": true,
+      "length_match": true,
+      "grib_messages": [
+        {
+          "edition": 2,
+          "centre": "rums",
+          "subCentre": 0,
+          "generatingProcessIdentifier": 255,
+          "typeOfGeneratingProcess": 2,
+          "typeOfProcessedData": "an",
+          "productDefinitionTemplateNumber": 8,
+          "dataDate": 20261205,
+          "dataTime": 0,
+          "validityDate": 20261207,
+          "validityTime": 1500,
+          "stepType": "accum",
+          "stepRange": "0-63",
+          "forecastTime": 0,
+          "shortName": "acpcp",
+          "name": "Convective precipitation (water)",
+          "typeOfLevel": "surface",
+          "level": 0,
+          "Ni": 697,
+          "Nj": 213,
+          "gridType": "regular_ll",
+          "latitudeOfFirstGridPointInDegrees": 35.0,
+          "longitudeOfFirstGridPointInDegrees": 19.5,
+          "latitudeOfLastGridPointInDegrees": 88.0,
+          "longitudeOfLastGridPointInDegrees": 193.5,
+          "iDirectionIncrementInDegrees": 0.25,
+          "jDirectionIncrementInDegrees": 0.25,
+          "numberOfValues": 148461,
+          "centre_code": 4
+        }
+      ]
+    },
+    {
+      "checked_at_utc": "2026-12-05T12:49:03.523423+00:00",
+      "url": "https://wis2.dwd.de/gts/rums/A_HHXB85RUMS050000_C_EDZW_20261205031702_91196518",
+      "metadata_id": "urn:x-wmo:md:int.wmo.wis::HHXB85RUMS",
+      "topic": "cache/a/wis2/de-dwd-gts-to-wis2/data/core/H/H/X/B/85/RUMS",
+      "pubtime": "2026-12-05T03:17:04.026141Z",
+      "http_status": 200,
+      "bytes": 39869,
+      "integrity_match": true,
+      "length_match": true,
+      "grib_messages": [
+        {
+          "edition": 1,
+          "centre": "rums",
+          "generatingProcessIdentifier": 13,
+          "dataDate": 20261205,
+          "dataTime": 0,
+          "stepRange": "6",
+          "stepType": "instant",
+          "shortName": "gh",
+          "name": "Geopotential height",
+          "level": 850,
+          "typeOfLevel": "isobaricInhPa",
+          "Ni": 239,
+          "Nj": 121,
+          "iDirectionIncrementInDegrees": 1.5,
+          "jDirectionIncrementInDegrees": 1.5,
+          "centre_code": 4
+        }
+      ]
+    }
+  ],
+  "mqtt_research_probes": [
+    {
+      "checked_at": "2026-12-05T12:45:47.577011+00:00",
+      "host": "globalbroker.meteo.fr",
+      "transport": "wss",
+      "port": 443,
+      "path": "/mqtt",
+      "connected": true,
+      "messages": [],
+      "connack_hex": "20020000",
+      "suback_hex": "0001000000"
+    },
+    {
+      "checked_at": "2026-12-05T12:45:47.581005+00:00",
+      "host": "globalbroker.inmet.gov.br",
+      "transport": "wss",
+      "port": 443,
+      "path": "/mqtt",
+      "connected": true,
+      "messages": [],
+      "connack_hex": "20020000",
+      "suback_hex": "0001000000"
+    }
+  ],
+  "raw_mqtts_probe": {
+    "transport": "mqtts",
+    "port": 8883,
+    "hosts": [
+      "globalbroker.meteo.fr",
+      "gb.wis.cma.cn",
+      "globalbroker.inmet.gov.br",
+      "wis2broker.globaldata.nws.noaa.gov"
+    ],
+    "all_results": "gaierror: [Errno -3] Temporary failure in name resolution; no TCP/MQTT connection established"
+  },
+  "root_binary_recheck": {
+    "checked_at_utc": "2026-12-05T12:56:59.406353+00:00",
+    "checks": [
+      {
+        "name": "slav-det",
+        "bytes": 520019,
+        "sha256": "c49e66d00ac39150641f03683786afaa399e96415fc6b881c134e4dc566bc6aa",
+        "sha512_matches_wnm": true,
+        "grib_messages": [
+          {
+            "edition": 2,
+            "dataDate": 20261205,
+            "dataTime": 0,
+            "stepRange": "63",
+            "shortName": "v",
+            "typeOfLevel": "isobaricInhPa",
+            "level": 500,
+            "Ni": 720,
+            "Nj": 361,
+            "centre_code": 4,
+            "endStep": 63.0
+          }
+        ]
+      },
+      {
+        "name": "slav-ens",
+        "bytes": 520021,
+        "sha256": "028ec5b3ba2ec0c06820fefac2085210928396d66673b053122470840838335a",
+        "sha512_matches_wnm": true,
+        "grib_messages": [
+          {
+            "edition": 2,
+            "dataDate": 20261205,
+            "dataTime": 0,
+            "stepRange": "3",
+            "shortName": "ws",
+            "typeOfLevel": "isobaricInhPa",
+            "level": 250,
+            "Ni": 720,
+            "Nj": 361,
+            "centre_code": 4,
+            "endStep": 3.0
+          }
+        ]
+      },
+      {
+        "name": "icon-ru",
+        "bytes": 204372,
+        "sha256": "6f6ca72e2a0e19df07f98f72b282e7524c0eba3632ac7276a6b66e1c183764e5",
+        "sha512_matches_wnm": true,
+        "grib_messages": [
+          {
+            "edition": 2,
+            "dataDate": 20261205,
+            "dataTime": 0,
+            "stepRange": "0-63",
+            "shortName": "acpcp",
+            "typeOfLevel": "surface",
+            "level": 0,
+            "Ni": 697,
+            "Nj": 213,
+            "centre_code": 4,
+            "endStep": 63.0
+          }
+        ]
+      },
+      {
+        "name": "slav-gts-hhxb85",
+        "bytes": 39869,
+        "sha256": "6fe8c7c459bcad104a461bf02bcbc562f593144e81e6d20a53680dd07753ad86",
+        "sha512_matches_wnm": true,
+        "grib_messages": [
+          {
+            "edition": 1,
+            "dataDate": 20261205,
+            "dataTime": 0,
+            "stepRange": "6",
+            "shortName": "gh",
+            "typeOfLevel": "isobaricInhPa",
+            "level": 850,
+            "Ni": 239,
+            "Nj": 121,
+            "centre_code": 4,
+            "endStep": 6.0
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "The live 30-second WSS windows yielded zero forecast messages.",
+    "Concrete products were recovered from real Replay API notifications and fetched from their canonical URLs.",
+    "Four samples demonstrate availability, not completeness of all runs, parameters, ensemble members or archives.",
+    "Native Russian notifications had cache=false and canonical HTTP origin URLs."
+  ],
+  "references": [
+    "https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/wmo-information-system-wis/wis-20-global-services",
+    "https://meteoinfo.ru/en/wis2-srf-products-of-wipps-dc-moscow",
+    "https://meteoinfo.ru/en/wmc-moscow-products",
+    "https://meteoinfo.ru/en/srf-system-about",
+    "https://wmo-im.github.io/wis2-notification-message/standard/wis2-notification-message-STABLE.html",
+    "https://wmo-im.github.io/wis2-guide/guide/wis2-guide-APPROVED.html",
+    "https://registry.opendata.aws/wis2-global-cache/",
+    "https://wis2-grep.weather.gc.ca/collections/wis2-notification-messages"
+  ],
+  "receiver_live_checks": {
+    "source_sha256": "f97c6b3c8633abed36942ae99a00aca827124f672e18d819143ea7b27e2c531b",
+    "source_note": "Live checks ran before review fixes limited to malformed-input handling, list defaults and Python 3.10 hashing compatibility. Final deterministic checks verify the integrated revision.",
+    "replay_download": {
+      "command": "python examples/python/wis2_russian_models.py replay --models all --input tests/fixtures/wis2_russian_models.jsonl --max-downloads 3 --max-bytes 1048576 --duration 55 --timeout 15 --retries 1",
+      "exit_code": 0,
+      "received": 3,
+      "accepted": 3,
+      "downloaded": 3,
+      "failed": 0
+    },
+    "replay_repeat": {
+      "exit_code": 0,
+      "received": 3,
+      "accepted": 3,
+      "duplicates": 3,
+      "downloaded": 0,
+      "failed": 0
+    },
+    "recent_download": {
+      "command": "python examples/python/wis2_russian_models.py recent --models plav --limit 1 --duration 35 --timeout 12 --retries 1 --max-downloads 1 --max-bytes 1048576",
+      "exit_code": 0,
+      "received": 1,
+      "accepted": 1,
+      "downloaded": 1,
+      "failed": 0
+    },
+    "mqtt_connectivity": {
+      "command": "python examples/python/wis2_russian_models.py listen --broker france-wss --broker brazil-wss --proxy-env --models all --inspect --duration 30",
+      "exit_code": 0,
+      "connected": [
+        "brazil-wss",
+        "france-wss"
+      ],
+      "subscribed": [
+        "brazil-wss",
+        "france-wss"
+      ],
+      "subscriptions_per_broker": 10,
+      "received": 0,
+      "downloaded": 0,
+      "queue_dropped": 0,
+      "oversized": 0,
+      "failed": 0
+    }
+  }
+}

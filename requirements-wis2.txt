@@ -1,0 +1,6 @@
+# Minimal runtime for the Russian WIS2 receiver (Python 3.10+).
+requests>=2.32,<3
+paho-mqtt>=2.1,<3
+eccodes>=2.43,<3
+# Optional HTTP proxy transport for documented WSS broker endpoints.
+PySocks>=1.7,<2

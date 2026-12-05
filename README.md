@@ -14,11 +14,13 @@ Weather Source answers not only **where to get the data**, but also **how to rec
 
 For a human:
 
+- [`README_WIS2_RU.md`](README_WIS2_RU.md) — install the Russian-model receiver, download a first field and run continuous reception (Russian; Linux and Windows/WSL).
 - 🇬🇧 [`docs/sources/index.en.md`](docs/sources/index.en.md) — complete English catalogue.
 - 🇷🇺 [`docs/sources/index.ru.md`](docs/sources/index.ru.md) — complete Russian catalogue.
 - 🌍 [`docs/sources/index.md`](docs/sources/index.md) — bilingual overview, tiers and categories.
 - 📄 `docs/sources/generated/<id>.md` — detailed bilingual technical card for every source, Russian first.
 - 🛰️ [`docs/sources/wmo-wis2.md`](docs/sources/wmo-wis2.md) — implementation-oriented WIS2 guide.
+- [`docs/sources/russian-models.md`](docs/sources/russian-models.md) — Russian PLAV/EnSL-AV, ICON-Ru, historical sources and a verified WIS2 receiver.
 - 🌡️ [`docs/sources/noaa-observations.md`](docs/sources/noaa-observations.md) — NOAA/NCEP/NCEI observation hierarchy: NWS API, MADIS, GHCNh/GHCNd, USCRN and PREPBUFR.
 - 🤖 [`docs/agent-guide.md`](docs/agent-guide.md) — retrieval and source-selection rules for agents.
 
@@ -47,7 +49,7 @@ The generated source card adds a practical Russian and English ingestion flow, d
 | 🛰️ Satellite | EUMETSAT, NOAA/NODD, NASA Earthdata/LANCE, JAXA | NetCDF, HDF5, BUFR, GeoTIFF | Data Store/API, S3, HTTPS |
 | ⚡ Lightning | GOES GLM, MTG LI and documented restricted/community networks | NetCDF/HDF5/BUFR | object storage / Data Store |
 | 🌊 Ocean/marine | Copernicus Marine, NDBC, Argo | NetCDF, CSV, JSON | HTTPS/API/object storage |
-| 🧠 NWP/ensembles | ECMWF Open Data, NOMADS/NODD, DWD, Météo-France, ECCC, JMA | GRIB2, NetCDF | HTTPS/S3/API |
+| 🧠 NWP/ensembles | PLAV/EnSL-AV, ICON-Ru, ECMWF Open Data, NOMADS/NODD, DWD, Météo-France, ECCC, JMA | GRIB2, NetCDF | WIS2 MQTT+HTTP(S), HTTPS/S3/API |
 | 🗃️ Climate/archives | GHCNh, GHCNd, USCRN, NCEI, CDS/ERA5, IGRA, national archives | PSV/Parquet, CSV, text, NetCDF, GRIB, BUFR | HTTPS/API/bulk files |
 
 ## Operational selection rules
@@ -72,7 +74,7 @@ The YAML catalogue remains authoritative, but human and agent views are committe
 ## Local validation
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt -r requirements-wis2.txt
 python scripts/validate_catalog.py
 python scripts/catalog_docs.py --write
 python scripts/catalog_docs.py --verify

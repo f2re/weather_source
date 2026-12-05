@@ -1,0 +1,17 @@
+# User service; install under ~/.config/systemd/user/.
+# Assumes the repository and virtual environment are in ~/weather_source.
+# Manual first download and installation: README_WIS2_RU.md.
+[Unit]
+Description=Russian PLAV and EnSL-AV forecast fields via WIS2
+
+[Service]
+Type=exec
+WorkingDirectory=%h/weather_source
+ExecStart="%h/weather_source/.venv/bin/python" -u "%h/weather_source/examples/python/wis2_russian_models.py" listen --models plav,enslav --broker france-wss --broker brazil-wss --output "%h/weather_source/data/russian-nwp"
+Restart=on-failure
+RestartSec=15s
+KillSignal=SIGINT
+TimeoutStopSec=120s
+
+[Install]
+WantedBy=default.target

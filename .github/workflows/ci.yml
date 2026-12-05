@@ -24,9 +24,10 @@ jobs:
           cache-dependency-path: |
             requirements-dev.txt
             requirements-examples.txt
+            requirements-wis2.txt
 
       - name: Install development dependencies
-        run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt -r requirements-wis2.txt
 
       - name: Validate machine-readable catalogue
         run: python scripts/validate_catalog.py
@@ -58,7 +59,9 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements-examples.txt
+          cache-dependency-path: |
+            requirements-examples.txt
+            requirements-wis2.txt
 
       - name: Install example runtime dependencies
         run: python -m pip install --upgrade pip && python -m pip install -r requirements-examples.txt
@@ -71,6 +74,12 @@ jobs:
 
       - name: Smoke WIS2 subscriber
         run: python examples/python/wis2_subscribe.py --help
+
+      - name: Smoke Russian WIS2 receiver and configuration
+        run: |
+          python examples/python/wis2_russian_models.py --help
+          python examples/python/wis2_russian_models.py validate-config
+          python examples/python/wis2_russian_models.py list
 
       - name: Smoke BUFR decoder
         run: python examples/python/bufr_decode.py --help
