@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "last_verified": "2026-12-05",
+  "default_models": ["plav", "enslav"],
+  "default_brokers": ["france", "brazil"],
+  "models": {
+    "plav": {"name": "ПЛАВ / SL-AV deterministic", "classification": "Russian-developed model", "aliases": ["SLAV10", "PLAV"]},
+    "enslav": {"name": "EnSL-AV ensemble products", "classification": "Russian-developed model", "aliases": ["EnSL-AV", "SL-AV probabilistic"]},
+    "icon-ru": {"name": "ICON-Ru13/6N29", "classification": "Russian operational configuration of the international ICON model", "aliases": ["ICON-Ru"]}
+  },
+  "brokers": {
+    "france": {"host": "globalbroker.meteo.fr", "port": 8883, "tls": true, "transport": "tcp", "username": "everyone", "password": "everyone"},
+    "brazil": {"host": "globalbroker.inmet.gov.br", "port": 8883, "tls": true, "transport": "tcp", "username": "everyone", "password": "everyone"},
+    "china": {"host": "gb.wis.cma.cn", "port": 8883, "tls": true, "transport": "tcp", "username": "everyone", "password": "everyone"},
+    "noaa": {"host": "wis2broker.globaldata.nws.noaa.gov", "port": 8883, "tls": true, "transport": "tcp", "username": "everyone", "password": "everyone"},
+    "france-wss": {"host": "globalbroker.meteo.fr", "port": 443, "tls": true, "transport": "websockets", "websocket_path": "/mqtt", "username": "everyone", "password": "everyone"},
+    "brazil-wss": {"host": "globalbroker.inmet.gov.br", "port": 443, "tls": true, "transport": "websockets", "websocket_path": "/mqtt", "username": "everyone", "password": "everyone"}
+  },
+  "download": {
+    "allowed_hosts": ["wis2box.mecom.ru"],
+    "allow_http_hosts": ["wis2box.mecom.ru"],
+    "path_prefixes": {"wis2box.mecom.ru": ["/data/"]},
+    "notes": "The observed WNM use cache:false and HTTP publisher links. A strong SHA-256/384/512 WNM checksum is mandatory for HTTP. Add a Global Cache hostname only after verifying an actual notification and its path."
+  },
+  "datasets": [
+    {
+      "model": "plav",
+      "metadata_id": "urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av",
+      "centre_id": "ru-roshydromet-wmc",
+      "topic": "cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/deterministic/global",
+      "metadata_url": "https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av?f=json",
+      "grib_centres": [4],
+      "forecast_processes": [2, 3, 4],
+      "observed_generating_process_ids": [144],
+      "status": "current; real GRIB checked 2026-12-05"
+    },
+    {
+      "model": "enslav",
+      "metadata_id": "urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av",
+      "centre_id": "ru-roshydromet-wmc",
+      "topic": "cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/probabilistic/global",
+      "metadata_url": "https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av?f=json",
+      "grib_centres": [4],
+      "forecast_processes": [4, 5],
+      "observed_generating_process_ids": [144],
+      "status": "current; real GRIB checked 2026-12-05"
+    },
+    {
+      "model": "icon-ru",
+      "metadata_id": "urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon",
+      "centre_id": "ru-roshydromet-ladnwp",
+      "topic": "cache/a/wis2/ru-roshydromet-ladnwp/data/core/weather/prediction/forecast/short-range/deterministic/limited-area",
+      "metadata_url": "https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon?f=json",
+      "grib_centres": [4],
+      "forecast_processes": [2, 3],
+      "observed_generating_process_ids": [255],
+      "status": "current; real GTS-wrapped GRIB checked 2026-12-05"
+    },
+    {
+      "model": "plav",
+      "metadata_id": "urn:wmo:md:ru-roshydromet:wmc-moscow.forecast.medium-range.deterministic.global.sl-av",
+      "centre_id": "ru-roshydromet",
+      "topic": "cache/a/wis2/ru-roshydromet/data/core/weather/prediction/forecast/medium-range/deterministic/global",
+      "metadata_url": "https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet:wmc-moscow.forecast.medium-range.deterministic.global.sl-av?f=json",
+      "grib_centres": [4],
+      "forecast_processes": [2, 3, 4],
+      "status": "legacy discovery record; current publication not established"
+    },
+    {
+      "model": "icon-ru",
+      "metadata_id": "urn:wmo:md:ru-roshydromet:wipps-dc.forecast.short-range.deterministic.limited-area.icon",
+      "centre_id": "ru-roshydromet",
+      "topic": "cache/a/wis2/ru-roshydromet/data/core/weather/prediction/forecast/short-range/deterministic/limited-area",
+      "metadata_url": "https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet:wipps-dc.forecast.short-range.deterministic.limited-area.icon?f=json",
+      "grib_centres": [4],
+      "forecast_processes": [2, 3],
+      "status": "legacy discovery record; current publication not established"
+    }
+  ]
+}

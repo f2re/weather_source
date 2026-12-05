@@ -65,7 +65,7 @@
           "required": ["level", "auth", "terms"],
           "additionalProperties": false,
           "properties": {
-            "level": {"type": "string", "enum": ["open", "registration", "free-tier", "restricted"]},
+            "level": {"type": "string", "enum": ["open", "registration", "free-tier", "restricted", "unverified"]},
             "auth": {"type": "string", "minLength": 1},
             "terms": {"type": "string", "minLength": 1}
           }

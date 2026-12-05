@@ -1,0 +1,247 @@
+sources:
+  - id: ru-hmc-plav-wis2
+    provider: Roshydromet / Hydrometcentre of Russia / WMC Moscow
+    name: {en: 'PLAV / SL-AV deterministic forecasts via WIS2', ru: 'ПЛАВ / SL-AV — детерминированные прогнозы через WIS2'}
+    summary: {en: 'Global medium-range forecast fields from the Russian SLAV10 system, identified by an exact WIS2 metadata record.', ru: 'Глобальные среднесрочные прогностические поля российской системы ПЛАВ10 с точным идентификатором набора WIS2.'}
+    official: true
+    tier: primary
+    categories: [nwp, forecast, russian-models]
+    coverage: global
+    operational: true
+    update_cadence: 'WIS2 metadata describes 00/06/12/18 UTC; horizons 120/72/240/72 h; individual field availability must be checked'
+    typical_latency: 'Not guaranteed; inspect WNM pubtime and GRIB reference time rather than catalogue update time'
+    archive: 'Short retention at the publisher; WIS2 is notification delivery, not a permanent model archive'
+    access: {level: open, auth: 'Public Global Brokers use everyone/everyone; published core HTTP payloads are anonymous', terms: 'WMO core data policy and producer attribution; preserve original metadata'}
+    protocols: [wis2, mqtt, https, http, ogc-api]
+    formats: [GRIB2, WIS2-Notification-Message, WCMP2]
+    endpoints:
+      - {name: 'DWD GDC SL-AV record', url: 'https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av?f=json', protocol: ogc-api, role: discovery-metadata, healthcheck: true}
+      - {name: 'Moscow publisher notifications', url: 'http://wis2box.mecom.ru/oapi/collections/messages/items', protocol: ogc-api, role: 'bounded recent-notification recovery; filter exact metadata_id', healthcheck: false}
+      - {name: 'Meteo-France Global Broker', url: 'mqtts://globalbroker.meteo.fr:8883', protocol: mqtt, role: notifications, healthcheck: false}
+      - {name: 'Brazil Global Broker', url: 'mqtts://globalbroker.inmet.gov.br:8883', protocol: mqtt, role: alternate-notification-path, healthcheck: false}
+    software:
+      - {name: paho-mqtt, role: 'MQTT v3.1.1/v5 notifications; Python callback API v2', url: 'https://eclipse.dev/paho/files/paho.mqtt.python/html/'}
+      - {name: ecCodes, role: 'GRIB decoding, centre and forecast checks', url: 'https://github.com/ecmwf/eccodes'}
+    documentation:
+      - 'https://meteoinfo.ru/en/slav-mrf-about'
+      - 'https://meteoinfo.ru/en/wmc-moscow-products'
+      - 'https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av?f=json'
+    reliability: high
+    automation: high
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Exact metadata_id: urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av. Topic: cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/deterministic/global. The older ru-roshydromet:wmc-moscow record remains in discovery. Model grid, historical WMC exchange grid and current GRIB grid differ: inspect actual payloads. Some core notifications set cache=false, so alternate brokers do not provide independent payload storage. Verification scope and receipts: docs/verification/russian-wis2-2026-12-05.md.'
+      ru: 'Точный metadata_id: urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.deterministic.global.sl-av. Тема: cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/deterministic/global. В каталоге сохранена прежняя запись ru-roshydromet:wmc-moscow. Расчётная сетка, прежняя сетка обмена WMC и сетка текущего GRIB могут различаться: читать заголовки файла. Часть уведомлений core содержит cache=false; резервный брокер не означает независимое хранилище полей. Объём проверки и протокол: docs/verification/russian-wis2-2026-12-05.md.'
+
+  - id: ru-hmc-enslav-wis2
+    provider: Roshydromet / Hydrometcentre of Russia / WMC Moscow
+    name: {en: 'EnSL-AV / SLAV20 ensemble products via WIS2', ru: 'EnSL-AV / ПЛАВ20 — ансамблевая продукция через WIS2'}
+    summary: {en: 'Probabilities, percentiles, ensemble means and spread from the Russian medium-range SLAV20 system.', ru: 'Вероятности, квантили, средние по ансамблю и разброс среднесрочных прогнозов российской системы ПЛАВ20.'}
+    official: true
+    tier: primary
+    categories: [nwp, ensemble, forecast, russian-models]
+    coverage: global
+    operational: true
+    update_cadence: 'Daily 00 UTC; 3-hour steps through 72 h and 6-hour steps through 240 h, according to current WCMP2'
+    typical_latency: 'Not guaranteed; inspect each WNM pubtime and forecast cycle'
+    archive: 'Publisher retention only; use the separate HMCR S2S archive for subseasonal research, not as an identical product mirror'
+    access: {level: open, auth: 'everyone/everyone on public Global Brokers; anonymous core payloads', terms: 'WMO core data policy; credit Hydrometcentre of Russia'}
+    protocols: [wis2, mqtt, http, https, ogc-api]
+    formats: [GRIB2, WIS2-Notification-Message, WCMP2]
+    endpoints:
+      - {name: 'DWD GDC ensemble SL-AV record', url: 'https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av?f=json', protocol: ogc-api, role: discovery-metadata, healthcheck: true}
+      - {name: 'Meteo-France Global Broker', url: 'mqtts://globalbroker.meteo.fr:8883', protocol: mqtt, role: notifications, healthcheck: false}
+      - {name: 'Brazil Global Broker', url: 'mqtts://globalbroker.inmet.gov.br:8883', protocol: mqtt, role: alternate-notification-path, healthcheck: false}
+    software:
+      - {name: paho-mqtt, role: MQTT subscriber, url: 'https://eclipse.dev/paho/files/paho.mqtt.python/html/'}
+      - {name: ecCodes, role: 'GRIB2 probabilistic and statistical product decoding', url: 'https://github.com/ecmwf/eccodes'}
+    documentation:
+      - 'https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av?f=json'
+      - 'https://meteoinfo.ru/en/slav-mrf-about'
+    reliability: high
+    automation: high
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Exact metadata_id: urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av. Topic: cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/probabilistic/global. Current metadata created 2026-10-28 explicitly describes SLAV20; do not substitute the older 0.72 x 0.9 degree EnSL-AV configuration. These are derived ensemble products, not a promise of all individual ensemble members. Reject analysis or zero-lead fields when collecting positive-lead forecasts.'
+      ru: 'Точный metadata_id: urn:wmo:md:ru-roshydromet-wmc:forecast.medium-range.probabilistic.global.sl-av. Тема: cache/a/wis2/ru-roshydromet-wmc/data/core/weather/prediction/forecast/medium-range/probabilistic/global. Запись от 28.10.2026 описывает ПЛАВ20; параметры прежней конфигурации EnSL-AV 0,72 x 0,9 градуса к ней автоматически не относятся. Это производная ансамблевая продукция, а не обещание доступа ко всем членам ансамбля. При сборе прогнозов положительной заблаговременности исключать анализы и нулевой срок.'
+
+  - id: ru-hmc-icon-wis2
+    provider: Roshydromet / Hydrometcentre of Russia / WIPPS DC Moscow
+    name: {en: 'Russian ICON-Ru regional forecasts via WIS2', ru: 'ICON-Ru — региональные расчёты Росгидромета через WIS2'}
+    summary: {en: 'Forecast GRIB fields from the Russian ICON-Ru13/6N29 configuration for northern Eurasia.', ru: 'Прогностические поля GRIB российской конфигурации ICON-Ru13/6N29 для Северной Евразии.'}
+    official: true
+    tier: primary
+    categories: [nwp, forecast, russian-models, regional]
+    coverage: 'Northern Eurasia; WIS2 exchange grid 0.25 x 0.25 degrees'
+    operational: true
+    update_cadence: '00 and 12 UTC; 3-hour steps to 72 h; precipitation hourly to 48 h then every 3 h'
+    typical_latency: 'Not guaranteed; inspect WNM publication and GRIB reference/validity times'
+    archive: 'Recent publisher files; no long-term open ICON-Ru archive established by this verification'
+    access: {level: open, auth: 'everyone/everyone on public Global Brokers; anonymous core HTTP payloads', terms: 'WMO core data policy and producer attribution'}
+    protocols: [wis2, mqtt, http, https, ogc-api]
+    formats: [GRIB2, WIS2-Notification-Message, WCMP2]
+    endpoints:
+      - {name: 'DWD GDC current ICON-Ru record', url: 'https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon?f=json', protocol: ogc-api, role: discovery-metadata, healthcheck: true}
+      - {name: 'Official WIS2 product specification', url: 'https://meteoinfo.ru/en/wis2-srf-products-of-wipps-dc-moscow', protocol: https, role: product-documentation, healthcheck: true}
+      - {name: 'Meteo-France Global Broker', url: 'mqtts://globalbroker.meteo.fr:8883', protocol: mqtt, role: notifications, healthcheck: false}
+    software:
+      - {name: paho-mqtt, role: MQTT subscriber, url: 'https://eclipse.dev/paho/files/paho.mqtt.python/html/'}
+      - {name: ecCodes, role: GRIB2 decoding, url: 'https://github.com/ecmwf/eccodes'}
+    documentation:
+      - 'https://meteoinfo.ru/en/wis2-srf-products-of-wipps-dc-moscow'
+      - 'https://meteoinfo.ru/en/srf-system-about'
+      - 'https://wis2.dwd.de/gdc/collections/wis2-discovery-metadata/items/urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon?f=json'
+    reliability: high
+    automation: high
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Exact metadata_id: urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon. Topic: cache/a/wis2/ru-roshydromet-ladnwp/data/core/weather/prediction/forecast/short-range/deterministic/limited-area. Russian production using an international model, not a wholly domestic model: opt in separately from PLAV. ICON-Ru replaced the main COSMO-Ru system in autumn 2025. Full-model resolution/cycles/horizon differ from this open WIS2 subset. The older ru-roshydromet:wipps-dc record remains in discovery.'
+      ru: 'Точный metadata_id: urn:wmo:md:ru-roshydromet-ladnwp:forecast.short-range.deterministic.limited-area.icon. Тема: cache/a/wis2/ru-roshydromet-ladnwp/data/core/weather/prediction/forecast/short-range/deterministic/limited-area. Российский расчёт на международной модели: включать отдельно от отечественной ПЛАВ. Основная региональная система перешла с COSMO-Ru на ICON-Ru осенью 2025 года. Полная расчётная сетка, частота запусков и горизонт отличаются от открытого поднабора WIS2. В каталоге сохранена прежняя запись ru-roshydromet:wipps-dc.'
+
+  - id: ru-hmcr-s2s-ecds
+    provider: 'Hydrometcentre of Russia (HMCR/RUMS), distributed by ECMWF'
+    name: {en: 'HMCR SL-AV subseasonal forecasts and reforecasts in ECDS', ru: 'Архив внутрисезонных прогнозов и рефоркастов ПЛАВ HMCR в ECDS'}
+    summary: {en: 'Russian HMCR/RUMS contribution to S2S, with delayed forecasts and historical reforecasts in GRIB2.', ru: 'Российская продукция HMCR/RUMS в S2S: прогнозы с задержкой открытого доступа и ретроспективные прогнозы в GRIB2.'}
+    official: true
+    tier: secondary
+    categories: [nwp, ensemble, archive, climate, russian-models]
+    coverage: 'Global; archived atmospheric grid 1.5 x 1.5 degrees'
+    operational: true
+    update_cadence: 'HMCR weekly Thursday cycles; currently up to 46 days, 40 perturbed members plus control'
+    typical_latency: '48-hour public-access delay for HMCR, per current S2S model table'
+    archive: 'S2S real-time forecasts since 2015 depending on centre; current HMCR reforecast period 1991-2020; configurations vary historically'
+    access: {level: registration, auth: 'ECMWF account, accepted ECDS/S2S terms and personal CDS API token', terms: 'HMCR listed as CC BY 4.0 in the model table; accept and retain the actual current ECDS S2S licence'}
+    protocols: [https, api]
+    formats: [GRIB2]
+    endpoints:
+      - {name: 'ECDS S2S forecasts', url: 'https://ecds.ecmwf.int/datasets/s2s-forecasts', protocol: https, role: catalogue-and-request-builder, healthcheck: true}
+      - {name: 'ECDS S2S reforecasts', url: 'https://ecds.ecmwf.int/datasets/s2s-reforecasts', protocol: https, role: archive-and-request-builder, healthcheck: true}
+    software:
+      - {name: cdsapi, role: 'Current ECDS API client; generate dataset request in the ECDS form', url: 'https://github.com/ecmwf/cdsapi'}
+      - {name: ecCodes, role: GRIB2 decoder, url: 'https://github.com/ecmwf/eccodes'}
+    documentation:
+      - 'https://confluence.ecmwf.int/spaces/S2S/pages/40796876/Models'
+      - 'https://confluence.ecmwf.int/spaces/S2S/pages/48107650/HMCR+Model'
+      - 'https://confluence.ecmwf.int/spaces/DAC/pages/462894687/User+guide+for+migration+of+S2S+and+TIGGE+to+ECDS'
+      - 'https://meteoinfo.ru/en/global-subseasonal-forecasts'
+    reliability: high
+    automation: high
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Select the HMCR/RUMS centre, origin rums in MARS-style requests; choosing S2S alone includes foreign models. Public Web API retired for S2S on 2026-05-27: use ECDS/CDS API. No token-backed file download was performed in this verification. This is a separate subseasonal system, not a mirror of current medium-range WIS2 fields. TIGGE was checked and is not claimed as a Russian-model source.'
+      ru: 'Выбирать центр HMCR/RUMS, origin rums в запросах MARS-формата; один фильтр S2S включает зарубежные модели. Прежний Web API для S2S закрыт 27.05.2026: использовать ECDS/CDS API. Загрузка с пользовательским токеном в этой проверке не выполнялась. Это отдельная внутрисезонная система, а не зеркало среднесрочных полей WIS2. TIGGE проверен и не заявляется источником российских моделей.'
+
+  - id: ru-neacc-plav-ggo-seasonal
+    provider: 'North Eurasia Climate Centre / Roshydromet (SEAKC/NEACC)'
+    name: {en: 'NEACC seasonal PLAV and GGO forecast archive', ru: 'СЕАКЦ — архив сезонных прогнозов ПЛАВ и ГГО'}
+    summary: {en: 'Officially described global seasonal anomaly and tercile-probability fields; current file access needs verification.', ru: 'Официально описанный архив глобальных сезонных аномалий и терцильных вероятностей; текущая загрузка файлов требует проверки.'}
+    official: true
+    tier: secondary
+    categories: [nwp, climate, archive, russian-models]
+    coverage: 'Global; published 144 x 73 point latitude-longitude fields'
+    operational: false
+    update_cadence: 'Seasonal/monthly products; latest available cycle not verified'
+    typical_latency: 'Not established; direct page retrieval returned HTTP 503 during verification'
+    archive: 'Seasonal operational PLAV and GGO forecasts; exact start/end dates require file-level verification'
+    access: {level: unverified, auth: 'Public description found; anonymous file download and any required registration not established', terms: 'Current download and redistribution conditions not established; consult the provider before automation'}
+    protocols: [https]
+    formats: [binary-grid]
+    endpoints:
+      - {name: 'Seasonal binary archive', url: 'https://seakc.meteoinfo.ru/ru/arkhiv-prognozov-v-binarnom-vide', protocol: https, role: archive-selection-interface, healthcheck: true}
+    software: []
+    documentation:
+      - 'https://seakc.meteoinfo.ru/ru/arkhiv-prognozov-v-binarnom-vide'
+      - 'https://seakc.meteoinfo.ru/ru/modeli'
+    reliability: medium
+    automation: medium
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Documentation-only verification. One anomaly field or three ordered tercile-probability fields; latitude south to north, longitude eastward from 0 degrees. Binary storage is not proof of GRIB/NetCDF: byte order, numeric type and missing values must be established before decoding. Not enabled in the WIS2 receiver.'
+      ru: 'Проверено описание, файл не получен. Один массив аномалий либо три массива вероятностей терцилей; широта с юга на север, долгота к востоку от 0 градусов. Бинарная запись не означает GRIB/NetCDF: до чтения уточнить тип чисел, порядок байт и пропуски. В приёмнике WIS2 не включён.'
+
+  - id: ru-neacc-inm-hindcasts
+    provider: 'Institute of Numerical Mathematics RAS / North Eurasia Climate Centre'
+    name: {en: 'NEACC INM seasonal hindcasts and decadal forecasts', ru: 'СЕАКЦ — сезонные рефоркасты и десятилетние прогнозы ИВМ РАН'}
+    summary: {en: 'Official descriptions of Russian INM global climate-model fields in text-grid archives.', ru: 'Официально описанные архивы глобальных полей российской климатической модели ИВМ РАН в текстовой записи.'}
+    official: true
+    tier: secondary
+    categories: [climate, archive, russian-models]
+    coverage: 'Global; archive pages describe 144 x 73 point fields'
+    operational: false
+    update_cadence: 'Hindcast/decadal collections, not a synoptic forecast feed'
+    typical_latency: 'Not applicable to the historical experiments; current retrieval unverified'
+    archive: 'Seasonal retrospective and decadal forecast collections; exact available experiment dates unverified'
+    access: {level: unverified, auth: 'Public archive descriptions; file-download authorization not established', terms: 'Provider terms require verification before data redistribution'}
+    protocols: [https]
+    formats: [text-grid]
+    endpoints:
+      - {name: 'INM seasonal hindcasts', url: 'https://seakc.meteoinfo.ru/ru/arkhiv-sezonnykh-retrospektivnykh-prognozov-ivm', protocol: https, role: archive-selection-interface, healthcheck: true}
+      - {name: 'INM decadal forecasts', url: 'https://seakc.meteoinfo.ru/ru/arkhiv-desyatiletnikh-prognozov-po-modeli-ivm', protocol: https, role: archive-selection-interface, healthcheck: true}
+    software: []
+    documentation:
+      - 'https://seakc.meteoinfo.ru/ru/arkhiv-sezonnykh-retrospektivnykh-prognozov-ivm'
+      - 'https://seakc.meteoinfo.ru/ru/arkhiv-desyatiletnikh-prognozov-po-modeli-ivm'
+    reliability: medium
+    automation: medium
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Documentation-only verification; no downloaded field. Seasonal page describes anomalies combined with ERA5 climatology; decadal page describes anomaly fields. Do not conflate these experiments with operational PLAV/ICON-Ru.'
+      ru: 'Проверено описание; поле не скачано. Сезонная страница описывает аномалии, сложенные с климатом ERA5, десятилетняя — поля аномалий. Эти эксперименты отличаются от оперативных ПЛАВ/ICON-Ru.'
+
+  - id: ru-hmc-legacy-grib
+    provider: 'Hydrometcentre of Russia / Roshydromet'
+    name: {en: 'Legacy Hydrometcentre hemispheric GRIB export', ru: 'Прежний экспорт полусферных прогнозов Гидрометцентра в GRIB'}
+    summary: {en: 'Official weekly link matrix for northern/southern hemisphere GRIB files; current model identity and freshness are unverified.', ru: 'Официальная недельная матрица ссылок на GRIB северного и южного полушарий; актуальная модель и свежесть файлов не установлены.'}
+    official: true
+    tier: secondary
+    categories: [nwp, forecast, archive, russian-models]
+    coverage: 'Northern and southern hemispheres, as labelled by the source'
+    operational: false
+    update_cadence: 'Page advertises 00/12 UTC for each weekday; actual refresh not verified'
+    typical_latency: 'Unknown until reference times are read from actual GRIB messages'
+    archive: 'Seven weekday slots are advertised; not a dated long-term archive'
+    access: {level: unverified, auth: 'Official public index; direct file availability not confirmed', terms: 'Current file access, attribution and redistribution terms require producer confirmation'}
+    protocols: [https, http]
+    formats: [GRIB]
+    endpoints:
+      - {name: 'Official GRIB link matrix', url: 'https://meteoinfo.ru/export-data/1202-1246618396', protocol: https, role: legacy-index, healthcheck: true}
+      - {name: 'Saturday 00 UTC north example', url: 'http://mcc.meteorf.ru/wmc/fc_n600.bin', protocol: http, role: 'legacy-unverified binary link; do not bulk-download for health checks', healthcheck: false}
+    software:
+      - {name: ecCodes, role: 'Establish edition, centre, model identifiers and forecast freshness before use', url: 'https://github.com/ecmwf/eccodes'}
+    documentation: ['https://meteoinfo.ru/export-data/1202-1246618396']
+    reliability: low
+    automation: medium
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Status: legacy-unverified. The page and exact href are verified, not a current payload. Do not infer PLAV solely from historical descriptions or a .bin suffix. Excluded from automatic receiver profiles. Prefer exact current WIS2 datasets; a weekday URL may be stale or overwritten.'
+      ru: 'Статус: legacy-unverified. Проверены страница и точный href, но не актуальный файл. Нельзя определять ПЛАВ по историческому описанию или расширению .bin. Автоматические профили приёмника этот маршрут не используют. Предпочтительны текущие точные наборы WIS2; адрес дня недели может содержать устаревший или перезаписанный файл.'
+
+  - id: ru-hmc-plav-dwd-gts
+    provider: 'Hydrometcentre of Russia; WIS2 gateway operated by Deutscher Wetterdienst'
+    name: {en: 'Selected Russian SL-AV GTS products through DWD WIS2 gateway', ru: 'Отдельные продукты ПЛАВ через шлюз DWD GTS–WIS2'}
+    summary: {en: 'A verified alternative for the specific Russian HHXB85RUMS forecast bulletin, delivered from DWD over HTTPS.', ru: 'Проверенный дополнительный канал конкретного российского прогностического бюллетеня HHXB85RUMS с загрузкой по HTTPS с DWD.'}
+    official: true
+    tier: secondary
+    categories: [nwp, forecast, russian-models]
+    coverage: 'Global hemispheric exchange product; observed GRIB grid 1.5 degrees'
+    operational: true
+    update_cadence: 'WMC Moscow exchange schedule; tested bulletin is 850 hPa geopotential height at +6 h'
+    typical_latency: 'Sample 2026-12-05 00 UTC was published at 03:17 UTC; this is one observation, not an SLA'
+    archive: 'Recent GTS gateway objects; retention and completeness are not a permanent archive guarantee'
+    access: {level: open, auth: 'Public core WIS2 notifications and anonymous DWD HTTPS payloads', terms: 'WMO core data policy; credit Russian producer and DWD distribution'}
+    protocols: [wis2, mqtt, https, ogc-api]
+    formats: [GRIB1, WIS2-Notification-Message]
+    endpoints:
+      - {name: 'Official WMC product-to-bulletin mapping', url: 'https://meteoinfo.ru/en/wmc-moscow-products', protocol: https, role: model-and-product-provenance, healthcheck: true}
+      - {name: 'Canadian replay for exact HHXB85RUMS', url: 'https://wis2-grep.weather.gc.ca/collections/wis2-notification-messages/items?f=json&metadata_id=urn:x-wmo:md:int.wmo.wis::HHXB85RUMS&limit=1&sortby=-pubtime', protocol: ogc-api, role: bounded-notification-recovery, healthcheck: true}
+    software:
+      - {name: ecCodes, role: GRIB1 forecast decoding, url: 'https://github.com/ecmwf/eccodes'}
+    documentation:
+      - 'https://meteoinfo.ru/en/wmc-moscow-products'
+      - 'https://wis2-grep.weather.gc.ca/collections/wis2-notification-messages'
+    reliability: medium
+    automation: high
+    last_verified: '2026-12-05'
+    notes:
+      en: 'Verified metadata_id urn:x-wmo:md:int.wmo.wis::HHXB85RUMS; topic cache/a/wis2/de-dwd-gts-to-wis2/data/core/H/H/X/B/85/RUMS. Downloaded 39869-byte GRIB1 with centre 4/rums, process 13, height at 850 hPa and +6 h; WNM SHA-512 matched. This is one verified bulletin, not an allowlist for every RUMS product. Kept separate from native WIS2 receiver profiles. Gateway object URLs must be taken from current notifications, not constructed from the dated sample.'
+      ru: 'Проверены metadata_id urn:x-wmo:md:int.wmo.wis::HHXB85RUMS и тема cache/a/wis2/de-dwd-gts-to-wis2/data/core/H/H/X/B/85/RUMS. Скачан GRIB1 размером 39869 байт: центр 4/rums, процесс 13, высота поверхности 850 гПа, +6 ч; SHA-512 совпал с WNM. Проверка одного бюллетеня не разрешает автоматически все продукты RUMS. Маршрут отделён от профилей приёмника нативных WIS2-наборов. Адрес файла шлюза получать из свежего уведомления, а не собирать по датированному примеру.'

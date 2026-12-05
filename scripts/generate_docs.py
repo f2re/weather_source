@@ -28,6 +28,9 @@ CATEGORY_RU = {
     "satellite": "Спутниковые данные",
     "radar": "Метеорологические радары",
     "nwp": "Численные модели прогноза",
+    "forecast": "Прогностические поля",
+    "russian-models": "Российские модели и расчётные системы",
+    "regional": "Региональные прогнозы",
     "metadata": "Метаданные",
     "climate": "Климат и архивы",
     "marine": "Морские наблюдения",
@@ -49,6 +52,7 @@ TIER_RU = {
 }
 
 ACCESS_RU = {
+    "unverified": "условия доступа не проверены",
     "open": "открытый без регистрации",
     "registration": "бесплатный после регистрации",
     "free-tier": "бесплатный тариф с квотами",
@@ -106,10 +110,16 @@ def decoder_hints(formats: list[str]) -> list[str]:
 
 
 def ingestion_recipe_ru(source: dict[str, Any]) -> list[str]:
+    if source["access"]["level"] == "unverified":
+        return [
+            "Подтвердить получение конкретного файла и условия использования у первичного поставщика; доступ к описанию не доказывает доступ к данным.",
+            "Установить формат, параметры декодирования и актуальность продукта по самому файлу.",
+            "После проверки обновить запись каталога; до этого не включать источник в автоматический оперативный приём.",
+        ]
     protocols = set(source["protocols"])
     steps: list[str] = []
     if "wis2" in protocols or "mqtt" in protocols:
-        steps.append("Подписаться на нужную WIS2/MQTT-тему, принимать уведомления и скачивать payload по canonical/cache HTTPS-ссылке.")
+        steps.append("Подписаться на нужную WIS2/MQTT-тему, принимать уведомления и скачивать payload по указанной HTTP(S)-ссылке canonical/update; при cache=false ссылка может вести к исходному узлу.")
     elif "amqp" in protocols:
         steps.append("Подключиться к AMQP-уведомлениям и получать новые файлы событийно, без постоянного polling.")
     elif "s3" in protocols:
@@ -132,10 +142,16 @@ def ingestion_recipe_ru(source: dict[str, Any]) -> list[str]:
 
 
 def ingestion_recipe_en(source: dict[str, Any]) -> list[str]:
+    if source["access"]["level"] == "unverified":
+        return [
+            "Verify an actual file retrieval and usage terms with the primary provider; access to documentation does not establish data access.",
+            "Establish the format, decoder parameters and product freshness from an actual payload.",
+            "Update the catalogue after verification; do not enable this source for automatic operational ingestion beforehand.",
+        ]
     protocols = set(source["protocols"])
     steps: list[str] = []
     if "wis2" in protocols or "mqtt" in protocols:
-        steps.append("Subscribe to the required WIS2/MQTT topic, consume notifications, then download payloads from canonical/cache HTTPS links.")
+        steps.append("Subscribe to the required WIS2/MQTT topic and follow the advertised canonical/update HTTP(S) link; cache=false may retain the origin URL.")
     elif "amqp" in protocols:
         steps.append("Consume AMQP notifications and fetch new products event-by-event instead of continuously polling directories.")
     elif "s3" in protocols:

@@ -55,7 +55,7 @@
 
 ### Рекомендуемый алгоритм автоматического приёма
 
-1. Подписаться на нужную WIS2/MQTT-тему, принимать уведомления и скачивать payload по canonical/cache HTTPS-ссылке.
+1. Подписаться на нужную WIS2/MQTT-тему, принимать уведомления и скачивать payload по указанной HTTP(S)-ссылке canonical/update; при cache=false ссылка может вести к исходному узлу.
 2. Сохранять исходный файл вместе с временем получения, URL/идентификатором продукта и контрольной суммой.
 3. Декодировать нативный формат стандартными средствами: ecCodes / pybufrkit, xarray / netCDF4.
 4. Контролировать не только доступность endpoint, но и свежесть данных; для критического контура держать независимый fallback.
@@ -120,7 +120,7 @@ Use this record to select the feed by geographic coverage, latency, machine acce
 
 ### Recommended ingestion flow
 
-1. Subscribe to the required WIS2/MQTT topic, consume notifications, then download payloads from canonical/cache HTTPS links.
+1. Subscribe to the required WIS2/MQTT topic and follow the advertised canonical/update HTTP(S) link; cache=false may retain the origin URL.
 2. Preserve the raw payload together with receive time, source URL/product identifier and checksum.
 3. Decode native payloads with standards-aware tools such as ecCodes / pybufrkit, xarray / netCDF4.
 4. Monitor data freshness, not just endpoint reachability, and configure an independent fallback for critical ingestion.

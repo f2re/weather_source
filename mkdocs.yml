@@ -36,6 +36,8 @@ nav:
       - English catalogue: sources/index.en.md
   - Guides / Руководства:
       - WMO WIS2: sources/wmo-wis2.md
+      - Российские модели / Russian NWP: sources/russian-models.md
+      - Проверка российского WIS2: verification/russian-wis2-2026-12-05.md
       - Аэрология / Aerology: sources/aerology.md
       - NOAA observations: sources/noaa-observations.md
       - Для ИИ-агентов / AI agents: agent-guide.md

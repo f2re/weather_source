@@ -1,6 +1,6 @@
 # 🌦️ Source catalogue / Каталог источников
 
-**53 источников / sources** · catalogue v1 · reviewed 2026-10-19
+**61 источников / sources** · catalogue v1 · reviewed 2026-12-05
 
 - 🇷🇺 **[Полный русский каталог](index.ru.md)** — описание каждого источника на русском, доступ, протоколы, форматы и практический приём.
 - 🇬🇧 **[Full English catalogue](index.en.md)** — complete English index and the same technical records.
@@ -13,30 +13,32 @@
 
 | Tier | Количество | Назначение |
 |---|---:|---|
-| 🟢 primary | 25 | Основной официальный канал для автоматического/оперативного приёма |
-| 🟡 secondary | 9 | Резерв, региональная альтернатива или архив |
+| 🟢 primary | 28 | Основной официальный канал для автоматического/оперативного приёма |
+| 🟡 secondary | 14 | Резерв, региональная альтернатива или архив |
 | 🔵 specialized | 13 | Специализированные измерения/продукты |
 | ⚪ aggregator | 6 | Удобный агрегатор, но не единственный источник критической системы |
 
 ## Категории / Categories
 
 - [Наземные наблюдения / `surface`](categories/surface.md) — **28**
+- [Численные модели прогноза / `nwp`](categories/nwp.md) — **26**
 - [Аэрология и верхняя атмосфера / `upper-air`](categories/upper-air.md) — **24**
-- [Численные модели прогноза / `nwp`](categories/nwp.md) — **19**
+- [Климат и архивы / `climate`](categories/climate.md) — **16**
 - [Метеорологические радары / `radar`](categories/radar.md) — **15**
-- [Климат и архивы / `climate`](categories/climate.md) — **13**
+- [archive / `archive`](categories/archive.md) — **14**
 - [Спутниковые данные / `satellite`](categories/satellite.md) — **11**
-- [archive / `archive`](categories/archive.md) — **10**
+- [Российские модели и расчётные системы / `russian-models`](categories/russian-models.md) — **8**
 - [Морские наблюдения / `marine`](categories/marine.md) — **6**
 - [Авиационные наблюдения / `aircraft`](categories/aircraft.md) — **5**
+- [Прогностические поля / `forecast`](categories/forecast.md) — **5**
 - [Осадки / `precipitation`](categories/precipitation.md) — **5**
+- [Ансамблевые прогнозы / `ensemble`](categories/ensemble.md) — **4**
 - [Океанографические данные / `ocean`](categories/ocean.md) — **4**
 - [aviation / `aviation`](categories/aviation.md) — **3**
 - [clouds / `clouds`](categories/clouds.md) — **3**
 - [Грозопеленгация и молнии / `lightning`](categories/lightning.md) — **3**
 - [reference / `reference`](categories/reference.md) — **3**
 - [analysis / `analysis`](categories/analysis.md) — **2**
-- [Ансамблевые прогнозы / `ensemble`](categories/ensemble.md) — **2**
 - [profiler / `profiler`](categories/profiler.md) — **2**
 - [Реанализ / `reanalysis`](categories/reanalysis.md) — **2**
 - [severe-weather / `severe-weather`](categories/severe-weather.md) — **2**
@@ -53,6 +55,7 @@
 - [Профайлеры / `profilers`](categories/profilers.md) — **1**
 - [profiling / `profiling`](categories/profiling.md) — **1**
 - [radiation / `radiation`](categories/radiation.md) — **1**
+- [Региональные прогнозы / `regional`](categories/regional.md) — **1**
 - [research / `research`](categories/research.md) — **1**
 - [upper-ocean / `upper-ocean`](categories/upper-ocean.md) — **1**
 

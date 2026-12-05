@@ -1,6 +1,8 @@
 # WMO WIS 2.0 — практическое руководство / Practical guide
 
-WIS 2.0 — основной современный слой распространения многих оперативных данных WMO. Для инженера важно воспринимать его не как «сайт с файлами», а как **событийную транспортную систему**: уведомление приходит через MQTT, а само метеосообщение/файл скачивается по HTTPS-ссылке из WIS2 Notification Message.
+WIS 2.0 — основной современный слой распространения многих оперативных данных WMO. Уведомление приходит через MQTT, а само метеосообщение или файл скачивается по HTTP(S)-ссылке из WIS2 Notification Message.
+
+Проверенные российские прогностические поля и приёмник описаны в [руководстве по ПЛАВ, EnSL-AV и ICON-Ru](russian-models.md). У части этих наборов `cache=false`: тема `cache/...` сохраняет ссылку на исходный узел и не гарантирует отдельную кешированную копию файла.
 
 ---
 
@@ -73,7 +75,7 @@ MQTT несёт **не обязательно сам бинарный BUFR**, а
 - media/content type;
 - checksum/size, если предоставляются.
 
-После дедупликации payload скачивается по HTTPS.
+После дедупликации payload скачивается по объявленной HTTP(S)-ссылке с проверкой длины и контрольной суммы, если они заданы.
 
 ### Рекомендуемый стек
 
@@ -164,7 +166,7 @@ DB / object store / API
 
 ### What WIS2 is
 
-WMO Information System 2.0 is an event-driven dissemination layer for operational WMO data. Consumers subscribe to MQTT topics, receive WIS2 Notification Messages and retrieve the actual meteorological payload from canonical/cache HTTPS links.
+WMO Information System 2.0 is an event-driven dissemination layer for operational WMO data. Consumers subscribe to MQTT topics, receive WIS2 Notification Messages and retrieve the actual meteorological payload from the advertised HTTP(S) links. A cache topic with `cache=false` can retain the origin URL. See the [Russian NWP receiver guide](russian-models.md) for verified examples.
 
 ### Why it matters
 
@@ -176,7 +178,7 @@ It removes the need to build and continuously poll one bespoke downloader per na
 2. Subscribe to the smallest useful topic subtree.
 3. Validate and persist each notification.
 4. Deduplicate before downloading.
-5. Fetch the canonical/cache payload over HTTPS.
+5. Fetch the advertised canonical/update payload over HTTP(S), validating length and integrity when supplied.
 6. Preserve the raw payload.
 7. Decode BUFR/GRIB/NetCDF with standards-aware tools.
 8. Normalize into an internal schema.
