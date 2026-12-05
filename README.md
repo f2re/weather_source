@@ -14,6 +14,7 @@ Weather Source answers not only **where to get the data**, but also **how to rec
 
 For a human:
 
+- [`README_WIS2_RU.md`](README_WIS2_RU.md) — install the Russian-model receiver, download a first field and run continuous reception (Russian; Linux and Windows/WSL).
 - 🇬🇧 [`docs/sources/index.en.md`](docs/sources/index.en.md) — complete English catalogue.
 - 🇷🇺 [`docs/sources/index.ru.md`](docs/sources/index.ru.md) — complete Russian catalogue.
 - 🌍 [`docs/sources/index.md`](docs/sources/index.md) — bilingual overview, tiers and categories.

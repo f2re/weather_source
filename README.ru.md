@@ -14,6 +14,7 @@
 
 Для человека:
 
+- [`README_WIS2_RU.md`](README_WIS2_RU.md) — скачать и установить приёмник российских моделей, получить первое поле и включить постоянный приём на Linux или Windows/WSL.
 - 🇷🇺 [`docs/sources/index.ru.md`](docs/sources/index.ru.md) — полный русский каталог всех источников.
 - 🇬🇧 [`docs/sources/index.en.md`](docs/sources/index.en.md) — полный английский каталог.
 - 🌍 [`docs/sources/index.md`](docs/sources/index.md) — двуязычный обзор, уровни приоритета и категории.
