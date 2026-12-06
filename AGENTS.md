@@ -90,3 +90,7 @@ Generated artifacts должны быть закоммичены. Workflow `Sync
 ## English summary
 
 Start with `catalog/agent-index.json`, resolve the selected `id` in `catalog/sources.json`, and use YAML as the final authority. Prefer official primary operational machine feeds, validate access/coverage/latency/native format, preserve raw payloads, and keep an independent fallback for critical ingestion.
+
+## Электро-Л / МСУ-ГС
+
+Для численного приёма HRIT и поиска УФД L1.0/L1.5: [сценарии агентов](examples/python/elektro_l/AGENTS.md), [доступ и запуск](examples/python/elektro_l/README.md), [авторитетные записи](catalog/sources/elektro-l.yaml). Различать метаданные, проверенный бинарный payload и научную пригодность; L3/PNG не заменяют сырые отсчёты. Nolle HRIT — независимый резерв с ограниченным охватом РФ.

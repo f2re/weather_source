@@ -1,0 +1,55 @@
+sources:
+  - id: nolle-elektro-l3-hrit
+    provider: Nolle Engineering / Elektro-L3 HRIT community array
+    name: {en: Elektro-L3 original HRIT archive, ru: Электро-Л3 оригинальные файлы HRIT}
+    summary: {en: Community reception of original xRIT segments and calibration metadata, ru: Независимый приём оригинальных xRIT-сегментов и калибровочных метаданных}
+    official: false
+    tier: secondary
+    categories: [satellite, clouds, radiation]
+    coverage: Elektro-L3 disk; approximately 14.5 W in provider documentation; not all Russia
+    operational: true
+    update_cadence: 3 hours; slots xx:12 UTC
+    typical_latency: minutes after reception per provider; actual latency varies
+    archive: 30 days per provider
+    access: {level: open, auth: none, terms: Provider requests attribution; check terms before redistribution}
+    protocols: [https, api]
+    formats: [HRIT, ZIP, JSON]
+    endpoints:
+      - {name: Latest product, url: 'https://data.nolle.engineering/data/latest/products-latest.json', protocol: https, role: metadata and freshness, healthcheck: true}
+      - {name: Archive index, url: 'https://data.nolle.engineering/data/latest/products.json', protocol: https, role: discovery, healthcheck: true}
+    software:
+      - {name: Satpy, role: electrol_hrit reader, url: 'https://github.com/pytroll/satpy'}
+      - {name: pyPublicDecompWT, role: wavelet decompression, url: 'https://pypi.org/project/pyPublicDecompWT/'}
+    documentation: ['https://gitlab.nolle.engineering/tools/elektro-hrit-data/-/raw/main/DATA_INTERFACE.md', 'https://data.nolle.engineering/examples/fetch_hrit.py']
+    reliability: medium
+    automation: high
+    last_verified: '2026-12-06'
+    notes: {en: Metadata verified for 20261206T1212; binary ZIP and decode not tested. Channel 10 empty. Respect 5 minute polling limit., ru: Метаданные 20261206T1212 проверены; ZIP и декодирование не испытаны. Канал 10 пуст. Опрос не чаще 5 минут.}
+  - id: ru-ntsomz-elektro-l
+    provider: NTSOMZ / Roscosmos
+    name: {en: Elektro-L candidate FTP and official ERS Fund, ru: Электро-Л FTP НЦ ОМЗ и Федеральный фонд ДЗЗ}
+    summary: {en: Candidate FTP and documented official L1 data infrastructure; open raw access unverified, ru: Кандидат FTP и документированная инфраструктура L1; открытый доступ к исходным данным не подтверждён}
+    official: true
+    tier: specialized
+    categories: [satellite, clouds, radiation]
+    coverage: Elektro-L and Arktika-M; coverage depends on satellite and product
+    operational: false
+    update_cadence: raw feed not verified
+    typical_latency: unknown for raw products
+    archive: official fund; depth and access for L1 not verified
+    access: {level: restricted, auth: 'FTP candidate published electro/electro; official S3 access to L1 requires confirmation', terms: Confirm authorization and data terms with provider}
+    protocols: [ftp, https, s3, api]
+    formats: [UFD L1.0, L1.5, GeoTIFF, NetCDF, Zarr]
+    endpoints:
+      - {name: Candidate FTP, url: 'ftp://ntsomz.gptl.ru:2121/', protocol: ftp, role: unverified FTP root, healthcheck: false}
+      - {name: ERS Fund portal, url: 'https://next.gptl.ru', protocol: https, role: portal, healthcheck: true}
+      - {name: Open STAC collections, url: 'https://api.gptl.ru/stac/api/v1/catalogs/roscosmos-opendata/collections', protocol: https, role: derived products catalogue, healthcheck: true}
+      - {name: Object storage, url: 'https://s3.gptl.ru', protocol: https, role: documented storage; raw object paths unknown, healthcheck: false}
+    software:
+      - {name: GDAL, role: inspect GeoTIFF numeric type and scale, url: 'https://gdal.org/'}
+      - {name: Satpy, role: HRIT reader if available, url: 'https://github.com/pytroll/satpy'}
+    documentation: ['https://s3.gptl.ru/geoportal-public/user-guide/v0.1/index.html', 'https://s3.gptl.ru/geoportal-public/pro-guide/v1/index.html', 'https://blog.metislair.com/docs/Radio/L%20band%20weather%20satellite%20reception%20guide.html']
+    reliability: low
+    automation: low
+    last_verified: '2026-12-06'
+    notes: {en: STAC metadata confirmed; FTP and UFD L1 access unverified. L3BT9 is not raw and may use a palette., ru: Метаданные STAC подтверждены; FTP и доступ к УФД L1 не проверены. L3BT9 не raw и может содержать палитру.}

@@ -1,0 +1,5 @@
+satpy==0.60.0
+pyPublicDecompWT==2.8.1.7
+numpy
+xarray
+netCDF4
