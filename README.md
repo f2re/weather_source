@@ -108,3 +108,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) and the i
 ## License
 
 Repository code and original documentation are licensed under the [MIT License](LICENSE). External meteorological datasets remain subject to their providers' licences, terms and attribution requirements.
+
+## Elektro-L MSU-GS numerical data
+
+[Access and ingestion runbook](examples/python/elektro_l/README.md) · [Agent tasks and acceptance criteria](examples/python/elektro_l/AGENTS.md) · [Canonical source records](catalog/sources/elektro-l.yaml). HRIT digital counts and calibrated thermal channels are distinct from rendered imagery; official UFD L1 access remains unverified.
