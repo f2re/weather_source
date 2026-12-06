@@ -1,6 +1,6 @@
 # 🌦️ Source catalogue / Каталог источников
 
-**53 источников / sources** · catalogue v1 · reviewed 2026-10-19
+**55 источников / sources** · catalogue v1 · reviewed 2026-12-06
 
 - 🇷🇺 **[Полный русский каталог](index.ru.md)** — описание каждого источника на русском, доступ, протоколы, форматы и практический приём.
 - 🇬🇧 **[Full English catalogue](index.en.md)** — complete English index and the same technical records.
@@ -14,8 +14,8 @@
 | Tier | Количество | Назначение |
 |---|---:|---|
 | 🟢 primary | 25 | Основной официальный канал для автоматического/оперативного приёма |
-| 🟡 secondary | 9 | Резерв, региональная альтернатива или архив |
-| 🔵 specialized | 13 | Специализированные измерения/продукты |
+| 🟡 secondary | 10 | Резерв, региональная альтернатива или архив |
+| 🔵 specialized | 14 | Специализированные измерения/продукты |
 | ⚪ aggregator | 6 | Удобный агрегатор, но не единственный источник критической системы |
 
 ## Категории / Categories
@@ -25,15 +25,16 @@
 - [Численные модели прогноза / `nwp`](categories/nwp.md) — **19**
 - [Метеорологические радары / `radar`](categories/radar.md) — **15**
 - [Климат и архивы / `climate`](categories/climate.md) — **13**
-- [Спутниковые данные / `satellite`](categories/satellite.md) — **11**
+- [Спутниковые данные / `satellite`](categories/satellite.md) — **13**
 - [archive / `archive`](categories/archive.md) — **10**
 - [Морские наблюдения / `marine`](categories/marine.md) — **6**
 - [Авиационные наблюдения / `aircraft`](categories/aircraft.md) — **5**
+- [clouds / `clouds`](categories/clouds.md) — **5**
 - [Осадки / `precipitation`](categories/precipitation.md) — **5**
 - [Океанографические данные / `ocean`](categories/ocean.md) — **4**
 - [aviation / `aviation`](categories/aviation.md) — **3**
-- [clouds / `clouds`](categories/clouds.md) — **3**
 - [Грозопеленгация и молнии / `lightning`](categories/lightning.md) — **3**
+- [radiation / `radiation`](categories/radiation.md) — **3**
 - [reference / `reference`](categories/reference.md) — **3**
 - [analysis / `analysis`](categories/analysis.md) — **2**
 - [Ансамблевые прогнозы / `ensemble`](categories/ensemble.md) — **2**
@@ -52,7 +53,6 @@
 - [ozone / `ozone`](categories/ozone.md) — **1**
 - [Профайлеры / `profilers`](categories/profilers.md) — **1**
 - [profiling / `profiling`](categories/profiling.md) — **1**
-- [radiation / `radiation`](categories/radiation.md) — **1**
 - [research / `research`](categories/research.md) — **1**
 - [upper-ocean / `upper-ocean`](categories/upper-ocean.md) — **1**
 

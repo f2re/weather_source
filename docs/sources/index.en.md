@@ -1,6 +1,6 @@
 # 🇬🇧 Meteorological source catalogue
 
-**Sources:** 53 · **Catalogue version:** 1 · **Reviewed:** 2026-10-19
+**Sources:** 55 · **Catalogue version:** 1 · **Reviewed:** 2026-12-06
 
 This is the complete human-readable index generated from `catalog/`. Every row links to a detailed bilingual source card.
 
@@ -46,6 +46,7 @@ This is the complete human-readable index generated from `catalog/`. Every row l
 | 🟡 [MET Norway open APIs](generated/met-norway-api.md) | Open APIs for observations forecasts and metadata; Frost provides historical observations. | surface, nwp, climate | `registration` | https, rest | JSON, GeoJSON, NetCDF, provider-dependent | yes |
 | 🟡 [Integrated Global Radiosonde Archive (IGRA) 2](generated/noaa-ncei-igra.md) | Global radiosonde and pilot-balloon archive with near-real-time updates for many active stations. | upper-air, archive, climate | `open` | https | fixed-width text, CSV-derived, BUFR-source | yes |
 | 🟡 [Global Upper-Air BUFR Data Stream](generated/noaa-ncei-upperair-bufr.md) | Raw radiosonde and pilot-balloon observations received through the NWS Telecommunications Gateway from the global WMO exchange and archived by NCEI. | upper-air, archive | `open` | https | BUFR | yes |
+| 🟡 [Elektro-L3 original HRIT archive](generated/nolle-elektro-l3-hrit.md) | Community reception of original xRIT segments and calibration metadata | satellite, clouds, radiation | `open` | https, api | HRIT, ZIP, JSON | yes |
 | 🟡 [SMHI Open Data](generated/smhi-open-data.md) | Swedish observations analyses radar and model products through APIs and files. | surface, radar, nwp, hydrology | `open` | https, rest | JSON, CSV, GRIB2, NetCDF, provider-dependent | yes |
 | 🟡 [Met Office Weather DataHub](generated/metoffice-datahub.md) | API access to selected Met Office observations and forecast products. | surface, nwp, upper-air | `free-tier` | https, rest | JSON, GeoJSON, GRIB2, provider-dependent | yes |
 | 🔵 [E-PROFILE](generated/eumetnet-eprofile.md) | European network of radar wind profilers, weather-radar vertical wind profiles, Doppler lidars and ceilometer profiling products. | upper-air, profiler, radar | `open` | mqtt, https, wis2 | BUFR, NetCDF, provider-dependent | yes |
@@ -58,6 +59,7 @@ This is the complete human-readable index generated from `catalog/`. Every row l
 | 🔵 [Meteorological Assimilation Data Ingest System (MADIS)](generated/noaa-madis.md) | NOAA observational database and delivery system with radiosondes, profiler networks, aircraft observations, satellite soundings and other in-situ datasets. | upper-air, profiler, aircraft, surface | `registration` | https, ftp, opendap, ldm | NetCDF, XML, text | yes |
 | 🔵 [NUCAPS / HEAP atmospheric sounding products](generated/noaa-nucaps.md) | Operational satellite retrievals from CrIS and ATMS providing vertical temperature and moisture profiles, cloud properties and trace-gas products. | satellite, upper-air | `registration` | https | NetCDF, BUFR | yes |
 | 🔵 [NCEP GDAS/GFS observation dumps and PREPBUFR](generated/noaa-ncep-prepbufr.md) | NCEP observation-space files used around GDAS/GFS data assimilation, including raw BUFR dumps and quality-controlled PREPBUFR products. | surface, upper-air, aircraft, marine, gnss-ro, assimilation | `restricted` | https, ftp | BUFR, PREPBUFR | yes |
+| 🔵 [Elektro-L candidate FTP and official ERS Fund](generated/ru-ntsomz-elektro-l.md) | Candidate FTP and documented official L1 data infrastructure; open raw access unverified | satellite, clouds, radiation | `restricted` | ftp, https, s3, api | UFD L1.0, L1.5, GeoTIFF, NetCDF, Zarr | no |
 | 🔵 [ARM Balloon-Borne Sounding System (SONDE)](generated/doe-arm-sonde.md) | Research-quality radiosonde observations from ARM observatories and field campaigns measuring pressure, temperature, moisture and horizontal wind. | upper-air, reference, research | `registration` | https | NetCDF, ASCII, MWX | no |
 | 🔵 [CDAAC GNSS Radio Occultation](generated/ucar-cdaac.md) | GNSS radio-occultation profiles from COSMIC and other missions with refractivity and derived atmospheric profiles. | upper-air, satellite | `open` | https | NetCDF, BUFR, native | yes |
 | 🔵 [WOUDC Ozonesonde archive and API](generated/woudc-ozonesonde.md) | Global World Ozone and Ultraviolet Radiation Data Centre collection of ozonesonde profiles and related ozone/UV observations. | upper-air, ozone, archive | `open` | https, api | CSV, ZIP, JSON, provider-dependent | no |

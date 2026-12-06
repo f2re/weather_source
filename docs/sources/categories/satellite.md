@@ -1,6 +1,6 @@
 # Спутниковые данные / satellite
 
-В этой категории **11** источников. / **11** sources in this category.
+В этой категории **13** источников. / **13** sources in this category.
 
 ## 🇷🇺 Русский
 
@@ -12,10 +12,12 @@
 | 🟢 [WMO WIS 2.0 — глобальные сервисы](../generated/wmo-wis2.md) | Глобальный событийный обмен основными и рекомендуемыми данными WMO; MQTT-уведомления указывают на HTTPS-файлы. | Наземные наблюдения, Аэрология и верхняя атмосфера, Авиационные наблюдения, Спутниковые данные, Метеорологические радары, Численные модели прогноза, Метаданные | открытый без регистрации | mqtt, https | BUFR, GRIB2, NetCDF, JSON, XML, provider-dependent | да |
 | 🟡 [Открытые данные JMA](../generated/jma-data.md) | Публичные наблюдения предупреждения радиолокационные спутниковые и модельные продукты JMA. | Наземные наблюдения, Аэрология и верхняя атмосфера, Метеорологические радары, Спутниковые данные, Численные модели прогноза | открытый без регистрации | https | BUFR, GRIB2, NetCDF, image, XML, provider-dependent | да |
 | 🟡 [KNMI Data Platform](../generated/knmi-open-data.md) | Открытая платформа KNMI с радарами наблюдениями спутниковыми и модельными данными. | Наземные наблюдения, Метеорологические радары, Спутниковые данные, Численные модели прогноза | бесплатный после регистрации | https, rest | NetCDF, HDF5, GeoTIFF, GRIB2, provider-dependent | да |
+| 🟡 [Электро-Л3 оригинальные файлы HRIT](../generated/nolle-elektro-l3-hrit.md) | Независимый приём оригинальных xRIT-сегментов и калибровочных метаданных | Спутниковые данные, clouds, radiation | открытый без регистрации | https, api | HRIT, ZIP, JSON | да |
 | 🔵 [JAXA GSMaP — глобальные осадки](../generated/jaxa-gsmap.md) | Оперативные и архивные глобальные спутниковые поля осадков JAXA. | Спутниковые данные, Осадки | бесплатный после регистрации | https, ftp | binary grid, NetCDF, text, GeoTIFF, provider-dependent | да |
 | 🔵 [NASA LANCE / Earthdata Near Real-Time](../generated/nasa-earthdata-lance.md) | Спутниковые продукты близкого к реальному времени для атмосферы суши пожаров аэрозолей осадков и других наблюдений Земли. | Спутниковые данные, Осадки, aerosol, fire, clouds | бесплатный после регистрации | https, api | HDF5, NetCDF, GeoTIFF, provider-dependent | да |
 | 🔵 [NASA GPM IMERG — спутниковые осадки](../generated/nasa-gpm-imerg.md) | Глобальные мультиспутниковые оценки осадков с оперативными Early/Late и окончательными Final продуктами. | Спутниковые данные, Осадки | бесплатный после регистрации | https, opendap, api | HDF5, NetCDF, GeoTIFF | да |
 | 🔵 [NOAA NUCAPS / HEAP — спутниковые профили атмосферы](../generated/noaa-nucaps.md) | Оперативные спутниковые retrieval-продукты CrIS и ATMS с вертикальными профилями температуры и влажности, облачными параметрами и малыми газовыми составляющими. | Спутниковые данные, Аэрология и верхняя атмосфера | бесплатный после регистрации | https | NetCDF, BUFR | да |
+| 🔵 [Электро-Л FTP НЦ ОМЗ и Федеральный фонд ДЗЗ](../generated/ru-ntsomz-elektro-l.md) | Кандидат FTP и документированная инфраструктура L1; открытый доступ к исходным данным не подтверждён | Спутниковые данные, clouds, radiation | ограниченный доступ | ftp, https, s3, api | UFD L1.0, L1.5, GeoTIFF, NetCDF, Zarr | нет |
 | 🔵 [UCAR CDAAC — GNSS radio occultation](../generated/ucar-cdaac.md) | Профили GNSS radio occultation с COSMIC и других миссий: рефрактивность и производные профили атмосферы. | Аэрология и верхняя атмосфера, Спутниковые данные | открытый без регистрации | https | NetCDF, BUFR, native | да |
 
 ## 🇬🇧 English
@@ -28,8 +30,10 @@
 | 🟢 [WMO WIS 2.0 Global Services](../generated/wmo-wis2.md) | Global event-driven exchange for WMO core and recommended meteorological data; MQTT notifications point to HTTPS payloads. | surface, upper-air, aircraft, satellite, radar, nwp, metadata | `open` | mqtt, https | BUFR, GRIB2, NetCDF, JSON, XML, provider-dependent | yes |
 | 🟡 [JMA public meteorological data](../generated/jma-data.md) | Public observations warnings radar satellite and NWP products through several JMA services. | surface, upper-air, radar, satellite, nwp | `open` | https | BUFR, GRIB2, NetCDF, image, XML, provider-dependent | yes |
 | 🟡 [KNMI Data Platform](../generated/knmi-open-data.md) | Dutch open radar observations satellite-derived and model datasets. | surface, radar, satellite, nwp | `registration` | https, rest | NetCDF, HDF5, GeoTIFF, GRIB2, provider-dependent | yes |
+| 🟡 [Elektro-L3 original HRIT archive](../generated/nolle-elektro-l3-hrit.md) | Community reception of original xRIT segments and calibration metadata | satellite, clouds, radiation | `open` | https, api | HRIT, ZIP, JSON | yes |
 | 🔵 [GSMaP global precipitation](../generated/jaxa-gsmap.md) | Near-real-time and historical global satellite precipitation maps from JAXA. | satellite, precipitation | `registration` | https, ftp | binary grid, NetCDF, text, GeoTIFF, provider-dependent | yes |
 | 🔵 [NASA LANCE / Earthdata Near Real-Time](../generated/nasa-earthdata-lance.md) | Near-real-time satellite products for atmosphere land fire aerosols precipitation and related Earth observations. | satellite, precipitation, aerosol, fire, clouds | `registration` | https, api | HDF5, NetCDF, GeoTIFF, provider-dependent | yes |
 | 🔵 [GPM IMERG precipitation](../generated/nasa-gpm-imerg.md) | Multi-satellite global precipitation estimates with Early Late and Final runs. | satellite, precipitation | `registration` | https, opendap, api | HDF5, NetCDF, GeoTIFF | yes |
 | 🔵 [NUCAPS / HEAP atmospheric sounding products](../generated/noaa-nucaps.md) | Operational satellite retrievals from CrIS and ATMS providing vertical temperature and moisture profiles, cloud properties and trace-gas products. | satellite, upper-air | `registration` | https | NetCDF, BUFR | yes |
+| 🔵 [Elektro-L candidate FTP and official ERS Fund](../generated/ru-ntsomz-elektro-l.md) | Candidate FTP and documented official L1 data infrastructure; open raw access unverified | satellite, clouds, radiation | `restricted` | ftp, https, s3, api | UFD L1.0, L1.5, GeoTIFF, NetCDF, Zarr | no |
 | 🔵 [CDAAC GNSS Radio Occultation](../generated/ucar-cdaac.md) | GNSS radio-occultation profiles from COSMIC and other missions with refractivity and derived atmospheric profiles. | upper-air, satellite | `open` | https | NetCDF, BUFR, native | yes |

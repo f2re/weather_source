@@ -1379,6 +1379,78 @@
     {
       "access_level": "open",
       "automation": "high",
+      "card": "docs/sources/generated/nolle-elektro-l3-hrit.md",
+      "categories": [
+        "satellite",
+        "clouds",
+        "radiation"
+      ],
+      "coverage": "Elektro-L3 disk; approximately 14.5 W in provider documentation; not all Russia",
+      "formats": [
+        "HRIT",
+        "ZIP",
+        "JSON"
+      ],
+      "id": "nolle-elektro-l3-hrit",
+      "name": {
+        "en": "Elektro-L3 original HRIT archive",
+        "ru": "Электро-Л3 оригинальные файлы HRIT"
+      },
+      "official": false,
+      "operational": true,
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "provider": "Nolle Engineering / Elektro-L3 HRIT community array",
+      "reliability": "medium",
+      "summary": {
+        "en": "Community reception of original xRIT segments and calibration metadata",
+        "ru": "Независимый приём оригинальных xRIT-сегментов и калибровочных метаданных"
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "restricted",
+      "automation": "low",
+      "card": "docs/sources/generated/ru-ntsomz-elektro-l.md",
+      "categories": [
+        "satellite",
+        "clouds",
+        "radiation"
+      ],
+      "coverage": "Elektro-L and Arktika-M; coverage depends on satellite and product",
+      "formats": [
+        "UFD L1.0",
+        "L1.5",
+        "GeoTIFF",
+        "NetCDF",
+        "Zarr"
+      ],
+      "id": "ru-ntsomz-elektro-l",
+      "name": {
+        "en": "Elektro-L candidate FTP and official ERS Fund",
+        "ru": "Электро-Л FTP НЦ ОМЗ и Федеральный фонд ДЗЗ"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "ftp",
+        "https",
+        "s3",
+        "api"
+      ],
+      "provider": "NTSOMZ / Roscosmos",
+      "reliability": "low",
+      "summary": {
+        "en": "Candidate FTP and documented official L1 data infrastructure; open raw access unverified",
+        "ru": "Кандидат FTP и документированная инфраструктура L1; открытый доступ к исходным данным не подтверждён"
+      },
+      "tier": "specialized"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
       "card": "docs/sources/generated/noaa-ndbc.md",
       "categories": [
         "marine",

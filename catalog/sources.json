@@ -1,7 +1,7 @@
 {
   "catalog_version": 1,
-  "last_reviewed": "2026-10-19",
-  "source_count": 53,
+  "last_reviewed": "2026-12-06",
+  "source_count": 55,
   "sources": [
     {
       "access": {
@@ -2838,6 +2838,179 @@
       "tier": "specialized",
       "typical_latency": "product dependent; near-real-time variants available",
       "update_cadence": "hourly products available for major operational streams"
+    },
+    {
+      "access": {
+        "auth": "none",
+        "level": "open",
+        "terms": "Provider requests attribution; check terms before redistribution"
+      },
+      "archive": "30 days per provider",
+      "automation": "high",
+      "categories": [
+        "satellite",
+        "clouds",
+        "radiation"
+      ],
+      "coverage": "Elektro-L3 disk; approximately 14.5 W in provider documentation; not all Russia",
+      "documentation": [
+        "https://gitlab.nolle.engineering/tools/elektro-hrit-data/-/raw/main/DATA_INTERFACE.md",
+        "https://data.nolle.engineering/examples/fetch_hrit.py"
+      ],
+      "endpoints": [
+        {
+          "healthcheck": true,
+          "name": "Latest product",
+          "protocol": "https",
+          "role": "metadata and freshness",
+          "url": "https://data.nolle.engineering/data/latest/products-latest.json"
+        },
+        {
+          "healthcheck": true,
+          "name": "Archive index",
+          "protocol": "https",
+          "role": "discovery",
+          "url": "https://data.nolle.engineering/data/latest/products.json"
+        }
+      ],
+      "formats": [
+        "HRIT",
+        "ZIP",
+        "JSON"
+      ],
+      "id": "nolle-elektro-l3-hrit",
+      "last_verified": "2026-12-06",
+      "name": {
+        "en": "Elektro-L3 original HRIT archive",
+        "ru": "Электро-Л3 оригинальные файлы HRIT"
+      },
+      "notes": {
+        "en": "Metadata verified for 20261206T1212; binary ZIP and decode not tested. Channel 10 empty. Respect 5 minute polling limit.",
+        "ru": "Метаданные 20261206T1212 проверены; ZIP и декодирование не испытаны. Канал 10 пуст. Опрос не чаще 5 минут."
+      },
+      "official": false,
+      "operational": true,
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "provider": "Nolle Engineering / Elektro-L3 HRIT community array",
+      "reliability": "medium",
+      "software": [
+        {
+          "name": "Satpy",
+          "role": "electrol_hrit reader",
+          "url": "https://github.com/pytroll/satpy"
+        },
+        {
+          "name": "pyPublicDecompWT",
+          "role": "wavelet decompression",
+          "url": "https://pypi.org/project/pyPublicDecompWT/"
+        }
+      ],
+      "summary": {
+        "en": "Community reception of original xRIT segments and calibration metadata",
+        "ru": "Независимый приём оригинальных xRIT-сегментов и калибровочных метаданных"
+      },
+      "tier": "secondary",
+      "typical_latency": "minutes after reception per provider; actual latency varies",
+      "update_cadence": "3 hours; slots xx:12 UTC"
+    },
+    {
+      "access": {
+        "auth": "FTP candidate published electro/electro; official S3 access to L1 requires confirmation",
+        "level": "restricted",
+        "terms": "Confirm authorization and data terms with provider"
+      },
+      "archive": "official fund; depth and access for L1 not verified",
+      "automation": "low",
+      "categories": [
+        "satellite",
+        "clouds",
+        "radiation"
+      ],
+      "coverage": "Elektro-L and Arktika-M; coverage depends on satellite and product",
+      "documentation": [
+        "https://s3.gptl.ru/geoportal-public/user-guide/v0.1/index.html",
+        "https://s3.gptl.ru/geoportal-public/pro-guide/v1/index.html",
+        "https://blog.metislair.com/docs/Radio/L%20band%20weather%20satellite%20reception%20guide.html"
+      ],
+      "endpoints": [
+        {
+          "healthcheck": false,
+          "name": "Candidate FTP",
+          "protocol": "ftp",
+          "role": "unverified FTP root",
+          "url": "ftp://ntsomz.gptl.ru:2121/"
+        },
+        {
+          "healthcheck": true,
+          "name": "ERS Fund portal",
+          "protocol": "https",
+          "role": "portal",
+          "url": "https://next.gptl.ru"
+        },
+        {
+          "healthcheck": true,
+          "name": "Open STAC collections",
+          "protocol": "https",
+          "role": "derived products catalogue",
+          "url": "https://api.gptl.ru/stac/api/v1/catalogs/roscosmos-opendata/collections"
+        },
+        {
+          "healthcheck": false,
+          "name": "Object storage",
+          "protocol": "https",
+          "role": "documented storage; raw object paths unknown",
+          "url": "https://s3.gptl.ru"
+        }
+      ],
+      "formats": [
+        "UFD L1.0",
+        "L1.5",
+        "GeoTIFF",
+        "NetCDF",
+        "Zarr"
+      ],
+      "id": "ru-ntsomz-elektro-l",
+      "last_verified": "2026-12-06",
+      "name": {
+        "en": "Elektro-L candidate FTP and official ERS Fund",
+        "ru": "Электро-Л FTP НЦ ОМЗ и Федеральный фонд ДЗЗ"
+      },
+      "notes": {
+        "en": "STAC metadata confirmed; FTP and UFD L1 access unverified. L3BT9 is not raw and may use a palette.",
+        "ru": "Метаданные STAC подтверждены; FTP и доступ к УФД L1 не проверены. L3BT9 не raw и может содержать палитру."
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "ftp",
+        "https",
+        "s3",
+        "api"
+      ],
+      "provider": "NTSOMZ / Roscosmos",
+      "reliability": "low",
+      "software": [
+        {
+          "name": "GDAL",
+          "role": "inspect GeoTIFF numeric type and scale",
+          "url": "https://gdal.org/"
+        },
+        {
+          "name": "Satpy",
+          "role": "HRIT reader if available",
+          "url": "https://github.com/pytroll/satpy"
+        }
+      ],
+      "summary": {
+        "en": "Candidate FTP and documented official L1 data infrastructure; open raw access unverified",
+        "ru": "Кандидат FTP и документированная инфраструктура L1; открытый доступ к исходным данным не подтверждён"
+      },
+      "tier": "specialized",
+      "typical_latency": "unknown for raw products",
+      "update_cadence": "raw feed not verified"
     },
     {
       "access": {
