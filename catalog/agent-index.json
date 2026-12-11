@@ -1589,6 +1589,519 @@
     {
       "access_level": "open",
       "automation": "high",
+      "card": "docs/sources/generated/noaa-gfs-s3-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "noaa-gfs-s3-archive",
+      "name": {
+        "en": "GFS archive — NOAA/NCEP",
+        "ru": "GFS — архив NOAA/NCEP"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "provider": "NOAA/NCEP",
+      "reliability": "medium",
+      "summary": {
+        "en": "GFS historical operational forecast; GRIB2. List date/cycle keys; not every lead is available. NCAR fallback is 0.25 only; NCEI 0.5 requires explicit grid approval.",
+        "ru": "Архив GFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "medium",
+      "card": "docs/sources/generated/ucar-gfs-025-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "ucar-gfs-025-archive",
+      "name": {
+        "en": "GFS archive — NSF NCAR GDEX / NOAA",
+        "ru": "GFS — архив NSF NCAR GDEX / NOAA"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "NSF NCAR GDEX / NOAA",
+      "reliability": "medium",
+      "summary": {
+        "en": "GFS historical operational forecast; GRIB2. Use HTTPS Web Download or generated filelist; extract actual HTTPS link (not GLADE path). Leads normally 0–240 by 3 and 252–384 by 12. Account for custom subset.",
+        "ru": "Архив GFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "medium",
+      "card": "docs/sources/generated/noaa-ncei-gfs-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "noaa-ncei-gfs-archive",
+      "name": {
+        "en": "GFS archive — NOAA NCEI",
+        "ru": "GFS — архив NOAA NCEI"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "NOAA NCEI",
+      "reliability": "medium",
+      "summary": {
+        "en": "GFS historical operational forecast; GRIB2. Select date/product in official archive; use HTTPServer/fileServer actual URLs, or submit archive order if offline. Do not confuse analysis with forecast.",
+        "ru": "Архив GFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
+      "card": "docs/sources/generated/noaa-gefs-s3-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "noaa-gefs-s3-archive",
+      "name": {
+        "en": "GEFS archive — NOAA/NCEP",
+        "ru": "GEFS — архив NOAA/NCEP"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "provider": "NOAA/NCEP",
+      "reliability": "medium",
+      "summary": {
+        "en": "GEFS historical operational forecast; GRIB2. Control/member must be explicit; do not assume all member numbers exist. Other grids and statistics require provider listing.",
+        "ru": "Архив GEFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "medium",
+      "card": "docs/sources/generated/noaa-gefs-reforecast.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "noaa-gefs-reforecast",
+      "name": {
+        "en": "GEFSv12 archive — NOAA/NCEP",
+        "ru": "GEFSv12 — архив NOAA/NCEP"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "provider": "NOAA/NCEP",
+      "reliability": "medium",
+      "summary": {
+        "en": "GEFSv12 historical reforecast; GRIB2. List S3 objects by prefix including Days1-10 and Days10-35; select variable/member and inspect all embedded leads. Reference run is usually 00 UTC.",
+        "ru": "Архив GEFSv12; повторные расчёты прогнозов. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
+      "card": "docs/sources/generated/ecmwf-aws-forecast-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "ecmwf-aws-forecast-archive",
+      "name": {
+        "en": "IFS archive — ECMWF",
+        "ru": "IFS — архив ECMWF"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "provider": "ECMWF",
+      "reliability": "medium",
+      "summary": {
+        "en": "IFS historical operational forecast; GRIB2. For older 06/18 try scda/fc explicitly; newer 50r1 uses oper. Ensemble enfo/ef, probabilities enfo/ep. New 0.1-degree surface/pressure split requires provider listing/client. No assumption of complete native IFS.",
+        "ru": "Архив IFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "registration",
+      "automation": "medium",
+      "card": "docs/sources/generated/ecmwf-mars-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB (edition varies)"
+      ],
+      "id": "ecmwf-mars-archive",
+      "name": {
+        "en": "IFS archive — ECMWF",
+        "ru": "IFS — архив ECMWF"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "ECMWF",
+      "reliability": "medium",
+      "summary": {
+        "en": "IFS historical operational forecast; GRIB (edition varies). Use authorised MARS client and catalogue to define class, stream, type, date, time, step, param, levtype, levelist, grid and area. Verify edition; may be GRIB1. No implicit conversion.",
+        "ru": "Архив IFS; оперативные прогнозы прошлых выпусков. Формат: GRIB (edition varies)."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "registration",
+      "automation": "high",
+      "card": "docs/sources/generated/ecmwf-tigge-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "ecmwf-tigge-archive",
+      "name": {
+        "en": "TIGGE archive — ECMWF ECDS / WMO",
+        "ru": "TIGGE — архив ECMWF ECDS / WMO"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "provider": "ECMWF ECDS / WMO",
+      "reliability": "medium",
+      "summary": {
+        "en": "TIGGE historical operational forecast; GRIB2. Choose origin, forecast_type, level_type, variable, year/month/day, time, leadtime_hour, member and grid in the current form. Copy Show API request code verbatim; not full native IFS.",
+        "ru": "Архив TIGGE; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "registration",
+      "automation": "high",
+      "card": "docs/sources/generated/ecmwf-s2s-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "ecmwf-s2s-archive",
+      "name": {
+        "en": "S2S archive — ECMWF ECDS / S2S",
+        "ru": "S2S — архив ECMWF ECDS / S2S"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "provider": "ECMWF ECDS / S2S",
+      "reliability": "medium",
+      "summary": {
+        "en": "S2S historical operational forecast; GRIB2. Choose centre (including HMCR if available), origin code from form, forecast date, lead, parameter, level/member and GRIB output. Not daily for every centre.",
+        "ru": "Архив S2S; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "registration",
+      "automation": "high",
+      "card": "docs/sources/generated/ecmwf-s2s-reforecasts.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "ecmwf-s2s-reforecasts",
+      "name": {
+        "en": "S2S archive — ECMWF ECDS / S2S",
+        "ru": "S2S — архив ECMWF ECDS / S2S"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "provider": "ECMWF ECDS / S2S",
+      "reliability": "medium",
+      "summary": {
+        "en": "S2S historical reforecast; GRIB2. Choose reference/model-version date and separate historical reforecast date; use exact generated request. Not operational forecast archive.",
+        "ru": "Архив S2S; повторные расчёты прогнозов. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
+      "card": "docs/sources/generated/dwd-icon-eu-grib-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "Europe",
+      "formats": [
+        "GRIB2.BZ2"
+      ],
+      "id": "dwd-icon-eu-grib-archive",
+      "name": {
+        "en": "ICON-EU archive — dynamical.org / DWD",
+        "ru": "ICON-EU — архив dynamical.org / DWD"
+      },
+      "official": false,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "dynamical.org / DWD",
+      "reliability": "medium",
+      "summary": {
+        "en": "ICON-EU historical operational forecast; GRIB2.BZ2. Native bzip2 copies; separate pressure-level files absent. Model-level files require actual listing. Current run may be incomplete. DWD CC BY 4.0 attribution.",
+        "ru": "Архив ICON-EU; оперативные прогнозы прошлых выпусков. Формат: GRIB2.BZ2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
+      "card": "docs/sources/generated/noaa-hrrr-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "CONUS / Alaska",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "noaa-hrrr-archive",
+      "name": {
+        "en": "HRRR archive — NOAA/NCEP",
+        "ru": "HRRR — архив NOAA/NCEP"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "provider": "NOAA/NCEP",
+      "reliability": "medium",
+      "summary": {
+        "en": "HRRR historical operational forecast; GRIB2. Check historical lead limits and run frequency; no global coverage.",
+        "ru": "Архив HRRR; оперативные прогнозы прошлых выпусков. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "registration",
+      "automation": "medium",
+      "card": "docs/sources/generated/jma-gpv-dias-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global / Japan",
+      "formats": [
+        "GRIB2 (verify early products)"
+      ],
+      "id": "jma-gpv-dias-archive",
+      "name": {
+        "en": "JMA GPV archive — JMA / DIAS",
+        "ru": "JMA GPV — архив JMA / DIAS"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "JMA / DIAS",
+      "reliability": "medium",
+      "summary": {
+        "en": "JMA GPV historical operational forecast; GRIB2 (verify early products). DIAS account and dataset licence; select model/date/product in download system. Follow actual returned URLs, not guessed names. Check early files and use terms.",
+        "ru": "Архив JMA GPV; оперативные прогнозы прошлых выпусков. Формат: GRIB2 (verify early products)."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "medium",
+      "card": "docs/sources/generated/eccc-cansips-hindcast.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "formats": [
+        "GRIB2"
+      ],
+      "id": "eccc-cansips-hindcast",
+      "name": {
+        "en": "CanSIPS archive — ECCC/MSC",
+        "ru": "CanSIPS — архив ECCC/MSC"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "ECCC/MSC",
+      "reliability": "medium",
+      "summary": {
+        "en": "CanSIPS historical hindcast; GRIB2. Directory year/month = issue cycle, not arbitrary hindcast year. Inspect GRIB reference/hindcast dates and monthly leads. GDC metadata does not prove old issues online.",
+        "ru": "Архив CanSIPS; ретроспективные прогнозы. Формат: GRIB2."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "medium",
+      "card": "docs/sources/generated/noaa-mrms-grib2-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "radar",
+        "precipitation"
+      ],
+      "coverage": "North America",
+      "formats": [
+        "GRIB2.GZ"
+      ],
+      "id": "noaa-mrms-grib2-archive",
+      "name": {
+        "en": "MRMS archive — NOAA",
+        "ru": "MRMS — архив NOAA"
+      },
+      "official": true,
+      "operational": false,
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "provider": "NOAA",
+      "reliability": "medium",
+      "summary": {
+        "en": "MRMS historical observation derived; GRIB2.GZ. List root region and product, then date prefix; choose observation timestamp and accumulation period. Not forecast.",
+        "ru": "Архив MRMS; производные поля наблюдений. Формат: GRIB2.GZ."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "medium",
+      "card": "docs/sources/generated/iem-mrms-grib2-archive.md",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "radar",
+        "precipitation"
+      ],
+      "coverage": "North America",
+      "formats": [
+        "GRIB2.GZ (selected)"
+      ],
+      "id": "iem-mrms-grib2-archive",
+      "name": {
+        "en": "MRMS archive — Iowa Environmental Mesonet",
+        "ru": "MRMS — архив Iowa Environmental Mesonet"
+      },
+      "official": false,
+      "operational": false,
+      "protocols": [
+        "https"
+      ],
+      "provider": "Iowa Environmental Mesonet",
+      "reliability": "medium",
+      "summary": {
+        "en": "MRMS historical observation derived; GRIB2.GZ (selected). Follow MTArchive links to UTC year/month/day and product. Verify edition; legacy Tile2 is not GRIB2.",
+        "ru": "Архив MRMS; производные поля наблюдений. Формат: GRIB2.GZ (selected)."
+      },
+      "tier": "secondary"
+    },
+    {
+      "access_level": "open",
+      "automation": "high",
       "card": "docs/sources/generated/iowa-mesonet.md",
       "categories": [
         "surface",
