@@ -94,3 +94,7 @@ Start with `catalog/agent-index.json`, resolve the selected `id` in `catalog/sou
 ## Электро-Л / МСУ-ГС
 
 Для численного приёма HRIT и поиска УФД L1.0/L1.5: [сценарии агентов](examples/python/elektro_l/AGENTS.md), [доступ и запуск](examples/python/elektro_l/README.md), [авторитетные записи](catalog/sources/elektro-l.yaml). Различать метаданные, проверенный бинарный payload и научную пригодность; L3/PNG не заменяют сырые отсчёты. Nolle HRIT — независимый резерв с ограниченным охватом РФ.
+
+## Архивные GRIB2 / Historical GRIB2
+
+При запросе исторических сеточных полей начать с `catalog/grib2-access.json` (19 адаптеров), `catalog/grib2-agent.md2` (автономная инструкция), `docs/sources/grib2-archives.md` (справка), `examples/python/grib2_archive.py` (list/plan/fetch/discover/download-url) и `examples/python/grib2_api.py` (CDS/ECDS). В общем каталоге фильтр `grib2-archive`. Различать init/valid UTC, lead, reanalysis, hindcast, reforecast и operational_forecast; не подменять модель/сетку/тип. Сначала план, затем ограниченная загрузка, проверка edition=2, декодирование ecCodes и manifest. WIS2 GDC ищет архив поставщика, Cache не гарантирует историю.

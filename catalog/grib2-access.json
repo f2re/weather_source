@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-12-11",
+  "verification": "Documentation reviewed; individual objects and API requests require live probe. No download or archive completeness guarantee.",
+  "time_contract": {
+    "timezone": "UTC",
+    "date_range": "inclusive calendar days",
+    "time_basis": [
+      "init",
+      "valid"
+    ],
+    "valid_time": "init + lead hours",
+    "hindcast": "reference date and hindcast date separately"
+  },
+  "sources": [
+    {
+      "id": "noaa-gfs-s3-archive",
+      "model": "GFS",
+      "provider": "NOAA/NCEP",
+      "kind": "operational_forecast",
+      "grid": "0.25/0.5/1 degree",
+      "coverage": "global",
+      "archive": "Cloud archive; date/product coverage must be probed; GDEX documents copy since 2021.",
+      "start": null,
+      "cycles": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "lead_max": 384,
+      "method": "template",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/",
+      "docs": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+      "templates": [
+        "gfs.{ymd}/{hh}/atmos/gfs.t{hh}z.pgrb2.{resolution}.f{fff}",
+        "gfs.{ymd}/{hh}/gfs.t{hh}z.pgrb2.{resolution}.f{fff}"
+      ],
+      "options": {
+        "resolution": [
+          "0p25",
+          "0p50",
+          "1p00"
+        ]
+      },
+      "defaults": {
+        "resolution": "0p25"
+      },
+      "index_suffix": ".idx",
+      "fallback": [
+        "ucar-gfs-025-archive",
+        "noaa-ncei-gfs-archive"
+      ],
+      "note": "List date/cycle keys; not every lead is available. NCAR fallback is 0.25 only; NCEI 0.5 requires explicit grid approval.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "ucar-gfs-025-archive",
+      "model": "GFS",
+      "provider": "NSF NCAR GDEX / NOAA",
+      "kind": "operational_forecast",
+      "grid": "0.25 degree",
+      "coverage": "global",
+      "archive": "From 2015-01-15; catalogue advertises migration to AWS, verify actual last cycle.",
+      "start": "2015-01-15",
+      "cycles": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "lead_max": 384,
+      "method": "catalogue",
+      "url": "https://gdex.ucar.edu/datasets/d084001/dataaccess/",
+      "docs": "https://gdex.ucar.edu/datasets/d084001/",
+      "daily_catalogue": "https://gdex.ucar.edu/datasets/d084001/filelist/{ymd}/",
+      "filename": "gfs.0p25.{ymd}{hh}.f{fff}.grib2",
+      "note": "Use HTTPS Web Download or generated filelist; extract actual HTTPS link (not GLADE path). Leads normally 0–240 by 3 and 252–384 by 12. Account for custom subset.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "noaa-ncei-gfs-archive",
+      "model": "GFS",
+      "provider": "NOAA NCEI",
+      "kind": "operational_forecast",
+      "grid": "0.5 degree (product dependent)",
+      "coverage": "global",
+      "archive": "Historical products from 2006; online/tape holdings vary.",
+      "start": "2006-02-01",
+      "method": "catalogue",
+      "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+      "docs": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+      "catalogue": "https://www.ncei.noaa.gov/thredds/catalog/model/gfs.html",
+      "note": "Select date/product in official archive; use HTTPServer/fileServer actual URLs, or submit archive order if offline. Do not confuse analysis with forecast.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "noaa-gefs-s3-archive",
+      "model": "GEFS",
+      "provider": "NOAA/NCEP",
+      "kind": "operational_forecast",
+      "grid": "0.5 degree pgrb2a (other products via listing)",
+      "coverage": "global",
+      "archive": "Probe date, members and GEFS version.",
+      "start": null,
+      "cycles": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "lead_max": 384,
+      "method": "template",
+      "url": "https://noaa-gefs-pds.s3.amazonaws.com/",
+      "docs": "https://registry.opendata.aws/noaa-gefs/",
+      "templates": [
+        "gefs.{ymd}/{hh}/atmos/pgrb2ap5/{member}.t{hh}z.pgrb2a.0p50.f{fff}"
+      ],
+      "options": {
+        "member": [
+          "gec00",
+          "gep01",
+          "gep02",
+          "gep03",
+          "gep04",
+          "gep05",
+          "gep06",
+          "gep07",
+          "gep08",
+          "gep09",
+          "gep10",
+          "gep11",
+          "gep12",
+          "gep13",
+          "gep14",
+          "gep15",
+          "gep16",
+          "gep17",
+          "gep18",
+          "gep19",
+          "gep20",
+          "gep21",
+          "gep22",
+          "gep23",
+          "gep24",
+          "gep25",
+          "gep26",
+          "gep27",
+          "gep28",
+          "gep29",
+          "gep30"
+        ]
+      },
+      "defaults": {
+        "member": "gec00"
+      },
+      "index_suffix": ".idx",
+      "note": "Control/member must be explicit; do not assume all member numbers exist. Other grids and statistics require provider listing.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "noaa-gefs-reforecast",
+      "model": "GEFSv12",
+      "provider": "NOAA/NCEP",
+      "kind": "reforecast",
+      "grid": "variable and lead dependent",
+      "coverage": "global",
+      "archive": "2000–2019; reforecast, not historical issued forecast.",
+      "start": "2000-01-01",
+      "end": "2019-12-31",
+      "method": "catalogue",
+      "url": "https://noaa-gefs-retrospective.s3.amazonaws.com/index.html",
+      "docs": "https://registry.opendata.aws/noaa-gefs-reforecast/",
+      "object_root": "https://noaa-gefs-retrospective.s3.amazonaws.com/",
+      "prefix": "GEFSv12/reforecast/{year}/{ymd}{hh}/{member}/",
+      "note": "List S3 objects by prefix including Days1-10 and Days10-35; select variable/member and inspect all embedded leads. Reference run is usually 00 UTC.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "ecmwf-aws-forecast-archive",
+      "model": "IFS",
+      "provider": "ECMWF",
+      "kind": "operational_forecast",
+      "grid": "0.25 degree; 0.1 via catalogue",
+      "coverage": "global",
+      "archive": "AWS retains longer than live portal; probe exact cycles and completeness.",
+      "start": null,
+      "cycles": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "lead_max": 360,
+      "method": "template",
+      "url": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/",
+      "docs": "https://registry.opendata.aws/ecmwf-forecasts/",
+      "templates": [
+        "{ymd}/{hh}z/ifs/0p25/{stream}/{ymd}{hh}0000-{lead}h-{stream}-{product}.grib2"
+      ],
+      "options": {
+        "stream": [
+          "oper",
+          "scda",
+          "enfo"
+        ],
+        "product": [
+          "fc",
+          "ef",
+          "ep"
+        ]
+      },
+      "defaults": {
+        "stream": "oper",
+        "product": "fc"
+      },
+      "note": "For older 06/18 try scda/fc explicitly; newer 50r1 uses oper. Ensemble enfo/ef, probabilities enfo/ep. New 0.1-degree surface/pressure split requires provider listing/client. No assumption of complete native IFS.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "ecmwf-mars-archive",
+      "model": "IFS",
+      "provider": "ECMWF",
+      "kind": "operational_forecast",
+      "grid": "dataset and rights dependent",
+      "coverage": "global",
+      "archive": "Long-term MARS archive; access and edition depend on product.",
+      "start": null,
+      "method": "catalogue",
+      "url": "https://www.ecmwf.int/en/forecasts/access-forecasts/access-archive-datasets",
+      "docs": "https://www.ecmwf.int/en/forecasts/access-forecasts/access-archive-datasets",
+      "auth": "registration",
+      "format": "GRIB (edition varies)",
+      "note": "Use authorised MARS client and catalogue to define class, stream, type, date, time, step, param, levtype, levelist, grid and area. Verify edition; may be GRIB1. No implicit conversion."
+    },
+    {
+      "id": "ecmwf-tigge-archive",
+      "model": "TIGGE",
+      "provider": "ECMWF ECDS / WMO",
+      "kind": "operational_forecast",
+      "grid": "centre-dependent ensemble grid",
+      "coverage": "global",
+      "archive": "From October 2006; centres and periods differ.",
+      "start": "2006-10-01",
+      "method": "cdsapi",
+      "dataset": "tigge-forecasts",
+      "url": "https://ecds.ecmwf.int/datasets/tigge-forecasts?tab=download",
+      "docs": "https://ecds.ecmwf.int/datasets/tigge-forecasts?tab=overview",
+      "api_root": "https://ecds.ecmwf.int/api",
+      "auth": "registration",
+      "note": "Choose origin, forecast_type, level_type, variable, year/month/day, time, leadtime_hour, member and grid in the current form. Copy Show API request code verbatim; not full native IFS.",
+      "format": "GRIB2"
+    },
+    {
+      "id": "ecmwf-s2s-archive",
+      "model": "S2S",
+      "provider": "ECMWF ECDS / S2S",
+      "kind": "operational_forecast",
+      "grid": "typically 1.5 degree",
+      "coverage": "global",
+      "archive": "From 2015; centre-dependent schedules, publication delay.",
+      "start": "2015-01-01",
+      "method": "cdsapi",
+      "dataset": "s2s-forecasts",
+      "url": "https://ecds.ecmwf.int/datasets/s2s-forecasts?tab=download",
+      "docs": "https://ecds.ecmwf.int/datasets/s2s-forecasts?tab=overview",
+      "api_root": "https://ecds.ecmwf.int/api",
+      "auth": "registration",
+      "note": "Choose centre (including HMCR if available), origin code from form, forecast date, lead, parameter, level/member and GRIB output. Not daily for every centre.",
+      "format": "GRIB2"
+    },
+    {
+      "id": "ecmwf-s2s-reforecasts",
+      "model": "S2S",
+      "provider": "ECMWF ECDS / S2S",
+      "kind": "reforecast",
+      "grid": "typically 1.5 degree",
+      "coverage": "global",
+      "archive": "Historical reference/reforecast dates depend on centre and version.",
+      "start": null,
+      "method": "cdsapi",
+      "dataset": "s2s-reforecasts",
+      "url": "https://ecds.ecmwf.int/datasets/s2s-reforecasts?tab=download",
+      "docs": "https://ecds.ecmwf.int/datasets/s2s-reforecasts?tab=overview",
+      "api_root": "https://ecds.ecmwf.int/api",
+      "auth": "registration",
+      "note": "Choose reference/model-version date and separate historical reforecast date; use exact generated request. Not operational forecast archive.",
+      "format": "GRIB2"
+    },
+    {
+      "id": "dwd-icon-eu-grib-archive",
+      "model": "ICON-EU",
+      "provider": "dynamical.org / DWD",
+      "official": false,
+      "kind": "operational_forecast",
+      "grid": "regular lat-lon single-level; model levels via listing",
+      "coverage": "Europe",
+      "archive": "Project published in 2025; determine first date by listing.",
+      "start": null,
+      "cycles": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "lead_max": 120,
+      "method": "template",
+      "url": "https://data.source.coop/dynamical/dwd-icon-grib/",
+      "docs": "https://source.coop/dynamical/dwd-icon-grib",
+      "format": "GRIB2.BZ2",
+      "templates": [
+        "icon-eu/regular-lat-lon/{day}T{hh}/{var_lower}/icon-eu_europe_regular-lat-lon_single-level_{ymd}{hh}_{fff}_{var_upper}.grib2.bz2"
+      ],
+      "options": {
+        "variable": [
+          "T_2M",
+          "U_10M",
+          "V_10M",
+          "PMSL",
+          "TOT_PREC"
+        ]
+      },
+      "defaults": {
+        "variable": "T_2M"
+      },
+      "note": "Native bzip2 copies; separate pressure-level files absent. Model-level files require actual listing. Current run may be incomplete. DWD CC BY 4.0 attribution.",
+      "auth": "open"
+    },
+    {
+      "id": "noaa-hrrr-archive",
+      "model": "HRRR",
+      "provider": "NOAA/NCEP",
+      "kind": "operational_forecast",
+      "grid": "3 km",
+      "coverage": "CONUS / Alaska",
+      "archive": "Historical collection from 2014-07-30; Alaska/product coverage differs.",
+      "start": "2014-07-30",
+      "cycles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "lead_max": 48,
+      "method": "template",
+      "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/",
+      "docs": "https://registry.opendata.aws/noaa-hrrr-pds/",
+      "templates": [
+        "hrrr.{ymd}/{domain}/hrrr.t{hh}z.{product}{ff}.grib2"
+      ],
+      "options": {
+        "domain": [
+          "conus",
+          "alaska"
+        ],
+        "product": [
+          "wrfsfcf",
+          "wrfprsf"
+        ]
+      },
+      "defaults": {
+        "domain": "conus",
+        "product": "wrfsfcf"
+      },
+      "index_suffix": ".idx",
+      "note": "Check historical lead limits and run frequency; no global coverage.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "jma-gpv-dias-archive",
+      "model": "JMA GPV",
+      "provider": "JMA / DIAS",
+      "kind": "operational_forecast",
+      "grid": "GSM/GWM/MSM product dependent",
+      "coverage": "global / Japan",
+      "archive": "Collection from July 2002; per-product GRIB2 dates differ.",
+      "start": "2002-07-01",
+      "method": "catalogue",
+      "url": "https://search.diasjp.net/en/dataset/GPV",
+      "docs": "https://search.diasjp.net/en/dataset/GPV",
+      "auth": "registration",
+      "format": "GRIB2 (verify early products)",
+      "note": "DIAS account and dataset licence; select model/date/product in download system. Follow actual returned URLs, not guessed names. Check early files and use terms."
+    },
+    {
+      "id": "eccc-cansips-hindcast",
+      "model": "CanSIPS",
+      "provider": "ECCC/MSC",
+      "kind": "hindcast",
+      "grid": "1 degree",
+      "coverage": "global",
+      "archive": "Hindcast years around 1990–2020 for documented version; issue availability varies.",
+      "start": null,
+      "method": "catalogue",
+      "url": "https://dd.weather.gc.ca/today/model_cansips/100km/hindcast/",
+      "docs": "https://eccc-msc.github.io/open-data/msc-data/nwp_cansips/readme_cansips-datamart_en/",
+      "directory": "https://dd.weather.gc.ca/today/model_cansips/100km/hindcast/{year}/{month}/",
+      "wis2_id": "urn:wmo:md:ca-eccc-msc:0f4c5558-b51e-46e8-9e0c-b75545f217aa",
+      "topic": "cache/a/wis2/ca-eccc-msc/data/core/weather/prediction/hindcast/seasonal/probabilistic/global",
+      "note": "Directory year/month = issue cycle, not arbitrary hindcast year. Inspect GRIB reference/hindcast dates and monthly leads. GDC metadata does not prove old issues online.",
+      "format": "GRIB2",
+      "auth": "open"
+    },
+    {
+      "id": "noaa-mrms-grib2-archive",
+      "model": "MRMS",
+      "provider": "NOAA",
+      "kind": "observation_derived",
+      "grid": "product dependent",
+      "coverage": "North America",
+      "archive": "AWS collection since 2020; exact date/product probe.",
+      "start": "2020-10-01",
+      "method": "catalogue",
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/",
+      "docs": "https://registry.opendata.aws/noaa-mrms-pds/",
+      "format": "GRIB2.GZ",
+      "prefix": "{region}/{product}/{ymd}/",
+      "note": "List root region and product, then date prefix; choose observation timestamp and accumulation period. Not forecast.",
+      "auth": "open"
+    },
+    {
+      "id": "iem-mrms-grib2-archive",
+      "model": "MRMS",
+      "provider": "Iowa Environmental Mesonet",
+      "official": false,
+      "kind": "observation_derived",
+      "grid": "selected products",
+      "coverage": "North America",
+      "archive": "Selected products since October 2014; not all old products GRIB2.",
+      "start": "2014-10-01",
+      "method": "catalogue",
+      "url": "https://mesonet.agron.iastate.edu/archive/mrms.php",
+      "docs": "https://mesonet.agron.iastate.edu/archive/mrms.php",
+      "format": "GRIB2.GZ (selected)",
+      "note": "Follow MTArchive links to UTC year/month/day and product. Verify edition; legacy Tile2 is not GRIB2.",
+      "auth": "open"
+    },
+    {
+      "id": "dwd-open-data",
+      "model": "ICON/ICON-EU/ICON-D2",
+      "provider": "DWD",
+      "kind": "operational_forecast",
+      "grid": "product dependent",
+      "coverage": "global / Europe",
+      "archive": "Rolling operational window only.",
+      "start": null,
+      "method": "catalogue",
+      "url": "https://opendata.dwd.de/weather/nwp/",
+      "docs": "https://opendata.dwd.de/weather/nwp/",
+      "directory": "https://opendata.dwd.de/weather/nwp/{model_lower}/grib/{hh}/{var_lower}/",
+      "format": "GRIB2.BZ2",
+      "note": "Select actual date in file name, not directory hour alone.",
+      "auth": "open"
+    },
+    {
+      "id": "copernicus-cds",
+      "model": "ERA5",
+      "provider": "ECMWF / Copernicus",
+      "kind": "reanalysis",
+      "grid": "model levels; product dependent",
+      "coverage": "global",
+      "archive": "ERA5 overall from 1940; individual products differ.",
+      "start": "1940-01-01",
+      "method": "cdsapi",
+      "dataset": "reanalysis-era5-complete",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-complete",
+      "docs": "https://confluence.ecmwf.int/pages/viewpage.action?pageId=348786747",
+      "api_root": "https://cds.climate.copernicus.eu/api",
+      "auth": "registration",
+      "format": "GRIB2 at model levels; many other levels GRIB1",
+      "note": "Use current ERA5 complete MARS-like request, levtype=ml, date,time,param,levelist,class,stream,type,expver. Do not substitute reanalysis for forecast or silently convert GRIB1."
+    },
+    {
+      "id": "wmo-wis2",
+      "model": "any",
+      "provider": "WMO",
+      "kind": "discovery",
+      "grid": "dataset dependent",
+      "coverage": "global",
+      "archive": "Discovery only; Global Cache minimum 24 hours, not a long-term archive.",
+      "start": null,
+      "method": "wis2",
+      "url": "https://wis2-gdc.weather.gc.ca/collections/wis2-discovery-metadata/items",
+      "docs": "https://wmo-im.github.io/wis2-cookbook/cookbook/latest/wis2-cookbook-STABLE.html",
+      "format": "WCMP2/WNM JSON; payload varies",
+      "gdc_roots": [
+        "https://wis2-gdc.weather.gc.ca",
+        "https://wis2.dwd.de/gdc",
+        "https://gdc.wis.cma.cn"
+      ],
+      "collection": "/collections/wis2-discovery-metadata/items",
+      "topic": "cache/a/wis2/+/data/core/weather/prediction/#",
+      "note": "Search q=GRIB2, archive, hindcast, reforecast, model; inspect extent, links, rights and archive endpoint. MQTT gives new notifications, not arbitrary historical queries.",
+      "auth": "open"
+    }
+  ]
+}

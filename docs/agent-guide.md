@@ -108,3 +108,7 @@ Raw payload желательно сохранять до нормализаци�
 ## English summary
 
 Use `catalog/agent-index.json` for fast ranking and resolve the selected `id` in `catalog/sources.json` for complete details. Prefer official primary operational machine feeds, validate access/coverage/latency/format, preserve raw payloads and keep an independent fallback for critical pipelines.
+
+## Исторические поля GRIB2 / Historical NWP
+
+Сначала [справочник архивов](sources/grib2-archives.md), затем [машиночитаемые параметры](https://github.com/f2re/weather_source/blob/main/catalog/grib2-access.json) и [MD2](https://github.com/f2re/weather_source/blob/main/catalog/grib2-agent.md2). Фильтр каталога `grib2-archive`. Уточнить модель, grid, data kind, UTC init/valid, cycles, leads, levels/variables, ensemble, budget; `plan` перед `fetch`. Не считать GDC WIS2 бинарным архивом, не заменять выданный прогноз реанализом.

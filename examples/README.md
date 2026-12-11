@@ -21,3 +21,9 @@ pip install requests paho-mqtt xarray cfgrib eccodes
 System packages may be required for native ecCodes/netCDF/HDF support depending on your platform.
 
 Перед переносом примера в production добавьте structured logging, retries/backoff, raw-file persistence, checksum, freshness monitoring and provider-specific rate-limit handling.
+
+## Historical GRIB2
+
+- `python/grib2_archive.py` — offline plan, bounded full-file downloads, structural GRIB2 validation, manifest, WIS2 GDC pagination.
+- `python/grib2_api.py` — explicit small CDS/ECDS requests (optional cdsapi).
+- See [archive guide](../docs/sources/grib2-archives.md) and [registry](../catalog/grib2-access.json).

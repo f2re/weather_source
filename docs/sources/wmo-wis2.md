@@ -210,3 +210,7 @@ Always validate current discovery metadata and topic hierarchy before hard-codin
 ### Agent rule
 
 For operational WMO observations, an agent should check WIS2 core availability before recommending a national HTML/FTP workaround. The authoritative source records are `wmo-wis2` and the relevant publisher-specific entries in `catalog/sources.json`.
+
+## Исторические GRIB2 / Historical data
+
+[Архивы GRIB2 и поиск WCMP2](grib2-archives.md): Global Discovery Catalogue позволяет обнаружить архивный набор; получить данные можно по ссылкам поставщика. Global Cache (минимум 24 часа) и MQTT не обеспечивают произвольный исторический replay. CLI `grib2_archive.py discover --query archive` выводит метаданные JSONL, не бинарные данные.

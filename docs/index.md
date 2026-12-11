@@ -25,3 +25,7 @@ Weather Source is a bilingual operational reference for obtaining meteorological
 7. Run scheduled health checks, but do not fail every pull request because an external provider has a temporary outage.
 
 The catalogue is reviewed continuously. `last_verified` describes the most recent repository review of an entry, not a permanent availability guarantee.
+
+## Historical NWP and GRIB2
+
+[Historical GRIB2 archives: sources, agent registry, Python CLI and WIS2 discovery](sources/grib2-archives.md).

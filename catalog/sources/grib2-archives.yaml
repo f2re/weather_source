@@ -1,0 +1,1028 @@
+{
+  "sources": [
+    {
+      "id": "noaa-gfs-s3-archive",
+      "provider": "NOAA/NCEP",
+      "name": {
+        "ru": "GFS — архив NOAA/NCEP",
+        "en": "GFS archive — NOAA/NCEP"
+      },
+      "summary": {
+        "ru": "Архив GFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "GFS historical operational forecast; GRIB2. List date/cycle keys; not every lead is available. NCAR fallback is 0.25 only; NCEI 0.5 requires explicit grid approval."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Cloud archive; date/product coverage must be probed; GDEX documents copy since 2021.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "List date/cycle keys; not every lead is available. NCAR fallback is 0.25 only; NCEI 0.5 requires explicit grid approval. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "ucar-gfs-025-archive",
+      "provider": "NSF NCAR GDEX / NOAA",
+      "name": {
+        "ru": "GFS — архив NSF NCAR GDEX / NOAA",
+        "en": "GFS archive — NSF NCAR GDEX / NOAA"
+      },
+      "summary": {
+        "ru": "Архив GFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "GFS historical operational forecast; GRIB2. Use HTTPS Web Download or generated filelist; extract actual HTTPS link (not GLADE path). Leads normally 0–240 by 3 and 252–384 by 12. Account for custom subset."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "From 2015-01-15; catalogue advertises migration to AWS, verify actual last cycle.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://gdex.ucar.edu/datasets/d084001/dataaccess/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://gdex.ucar.edu/datasets/d084001/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Use HTTPS Web Download or generated filelist; extract actual HTTPS link (not GLADE path). Leads normally 0–240 by 3 and 252–384 by 12. Account for custom subset. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "noaa-ncei-gfs-archive",
+      "provider": "NOAA NCEI",
+      "name": {
+        "ru": "GFS — архив NOAA NCEI",
+        "en": "GFS archive — NOAA NCEI"
+      },
+      "summary": {
+        "ru": "Архив GFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "GFS historical operational forecast; GRIB2. Select date/product in official archive; use HTTPServer/fileServer actual URLs, or submit archive order if offline. Do not confuse analysis with forecast."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Historical products from 2006; online/tape holdings vary.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Select date/product in official archive; use HTTPServer/fileServer actual URLs, or submit archive order if offline. Do not confuse analysis with forecast. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "noaa-gefs-s3-archive",
+      "provider": "NOAA/NCEP",
+      "name": {
+        "ru": "GEFS — архив NOAA/NCEP",
+        "en": "GEFS archive — NOAA/NCEP"
+      },
+      "summary": {
+        "ru": "Архив GEFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "GEFS historical operational forecast; GRIB2. Control/member must be explicit; do not assume all member numbers exist. Other grids and statistics require provider listing."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Probe date, members and GEFS version.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://noaa-gefs-pds.s3.amazonaws.com/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://registry.opendata.aws/noaa-gefs/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Control/member must be explicit; do not assume all member numbers exist. Other grids and statistics require provider listing. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "noaa-gefs-reforecast",
+      "provider": "NOAA/NCEP",
+      "name": {
+        "ru": "GEFSv12 — архив NOAA/NCEP",
+        "en": "GEFSv12 archive — NOAA/NCEP"
+      },
+      "summary": {
+        "ru": "Архив GEFSv12; повторные расчёты прогнозов. Формат: GRIB2.",
+        "en": "GEFSv12 historical reforecast; GRIB2. List S3 objects by prefix including Days1-10 and Days10-35; select variable/member and inspect all embedded leads. Reference run is usually 00 UTC."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "2000–2019; reforecast, not historical issued forecast.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://noaa-gefs-retrospective.s3.amazonaws.com/index.html",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://registry.opendata.aws/noaa-gefs-reforecast/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "List S3 objects by prefix including Days1-10 and Days10-35; select variable/member and inspect all embedded leads. Reference run is usually 00 UTC. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "ecmwf-aws-forecast-archive",
+      "provider": "ECMWF",
+      "name": {
+        "ru": "IFS — архив ECMWF",
+        "en": "IFS archive — ECMWF"
+      },
+      "summary": {
+        "ru": "Архив IFS; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "IFS historical operational forecast; GRIB2. For older 06/18 try scda/fc explicitly; newer 50r1 uses oper. Ensemble enfo/ef, probabilities enfo/ep. New 0.1-degree surface/pressure split requires provider listing/client. No assumption of complete native IFS."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "AWS retains longer than live portal; probe exact cycles and completeness.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://registry.opendata.aws/ecmwf-forecasts/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "For older 06/18 try scda/fc explicitly; newer 50r1 uses oper. Ensemble enfo/ef, probabilities enfo/ep. New 0.1-degree surface/pressure split requires provider listing/client. No assumption of complete native IFS. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "ecmwf-mars-archive",
+      "provider": "ECMWF",
+      "name": {
+        "ru": "IFS — архив ECMWF",
+        "en": "IFS archive — ECMWF"
+      },
+      "summary": {
+        "ru": "Архив IFS; оперативные прогнозы прошлых выпусков. Формат: GRIB (edition varies).",
+        "en": "IFS historical operational forecast; GRIB (edition varies). Use authorised MARS client and catalogue to define class, stream, type, date, time, step, param, levtype, levelist, grid and area. Verify edition; may be GRIB1. No implicit conversion."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Long-term MARS archive; access and edition depend on product.",
+      "access": {
+        "level": "registration",
+        "auth": "Provider account, accepted terms and credentials as applicable",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https"
+      ],
+      "formats": [
+        "GRIB (edition varies)"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://www.ecmwf.int/en/forecasts/access-forecasts/access-archive-datasets",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://www.ecmwf.int/en/forecasts/access-forecasts/access-archive-datasets",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Use authorised MARS client and catalogue to define class, stream, type, date, time, step, param, levtype, levelist, grid and area. Verify edition; may be GRIB1. No implicit conversion. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "ecmwf-tigge-archive",
+      "provider": "ECMWF ECDS / WMO",
+      "name": {
+        "ru": "TIGGE — архив ECMWF ECDS / WMO",
+        "en": "TIGGE archive — ECMWF ECDS / WMO"
+      },
+      "summary": {
+        "ru": "Архив TIGGE; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "TIGGE historical operational forecast; GRIB2. Choose origin, forecast_type, level_type, variable, year/month/day, time, leadtime_hour, member and grid in the current form. Copy Show API request code verbatim; not full native IFS."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "From October 2006; centres and periods differ.",
+      "access": {
+        "level": "registration",
+        "auth": "Provider account, accepted terms and credentials as applicable",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://ecds.ecmwf.int/datasets/tigge-forecasts?tab=download",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        },
+        {
+          "name": "cdsapi",
+          "role": "Provider API",
+          "url": "https://github.com/ecmwf/cdsapi"
+        }
+      ],
+      "documentation": [
+        "https://ecds.ecmwf.int/datasets/tigge-forecasts?tab=overview",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Choose origin, forecast_type, level_type, variable, year/month/day, time, leadtime_hour, member and grid in the current form. Copy Show API request code verbatim; not full native IFS. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "ecmwf-s2s-archive",
+      "provider": "ECMWF ECDS / S2S",
+      "name": {
+        "ru": "S2S — архив ECMWF ECDS / S2S",
+        "en": "S2S archive — ECMWF ECDS / S2S"
+      },
+      "summary": {
+        "ru": "Архив S2S; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "S2S historical operational forecast; GRIB2. Choose centre (including HMCR if available), origin code from form, forecast date, lead, parameter, level/member and GRIB output. Not daily for every centre."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "From 2015; centre-dependent schedules, publication delay.",
+      "access": {
+        "level": "registration",
+        "auth": "Provider account, accepted terms and credentials as applicable",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://ecds.ecmwf.int/datasets/s2s-forecasts?tab=download",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        },
+        {
+          "name": "cdsapi",
+          "role": "Provider API",
+          "url": "https://github.com/ecmwf/cdsapi"
+        }
+      ],
+      "documentation": [
+        "https://ecds.ecmwf.int/datasets/s2s-forecasts?tab=overview",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Choose centre (including HMCR if available), origin code from form, forecast date, lead, parameter, level/member and GRIB output. Not daily for every centre. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "ecmwf-s2s-reforecasts",
+      "provider": "ECMWF ECDS / S2S",
+      "name": {
+        "ru": "S2S — архив ECMWF ECDS / S2S",
+        "en": "S2S archive — ECMWF ECDS / S2S"
+      },
+      "summary": {
+        "ru": "Архив S2S; повторные расчёты прогнозов. Формат: GRIB2.",
+        "en": "S2S historical reforecast; GRIB2. Choose reference/model-version date and separate historical reforecast date; use exact generated request. Not operational forecast archive."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Historical reference/reforecast dates depend on centre and version.",
+      "access": {
+        "level": "registration",
+        "auth": "Provider account, accepted terms and credentials as applicable",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "api"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://ecds.ecmwf.int/datasets/s2s-reforecasts?tab=download",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        },
+        {
+          "name": "cdsapi",
+          "role": "Provider API",
+          "url": "https://github.com/ecmwf/cdsapi"
+        }
+      ],
+      "documentation": [
+        "https://ecds.ecmwf.int/datasets/s2s-reforecasts?tab=overview",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Choose reference/model-version date and separate historical reforecast date; use exact generated request. Not operational forecast archive. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "dwd-icon-eu-grib-archive",
+      "provider": "dynamical.org / DWD",
+      "name": {
+        "ru": "ICON-EU — архив dynamical.org / DWD",
+        "en": "ICON-EU archive — dynamical.org / DWD"
+      },
+      "summary": {
+        "ru": "Архив ICON-EU; оперативные прогнозы прошлых выпусков. Формат: GRIB2.BZ2.",
+        "en": "ICON-EU historical operational forecast; GRIB2.BZ2. Native bzip2 copies; separate pressure-level files absent. Model-level files require actual listing. Current run may be incomplete. DWD CC BY 4.0 attribution."
+      },
+      "official": false,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "Europe",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Project published in 2025; determine first date by listing.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https"
+      ],
+      "formats": [
+        "GRIB2.BZ2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://data.source.coop/dynamical/dwd-icon-grib/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://source.coop/dynamical/dwd-icon-grib",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Native bzip2 copies; separate pressure-level files absent. Model-level files require actual listing. Current run may be incomplete. DWD CC BY 4.0 attribution. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "noaa-hrrr-archive",
+      "provider": "NOAA/NCEP",
+      "name": {
+        "ru": "HRRR — архив NOAA/NCEP",
+        "en": "HRRR archive — NOAA/NCEP"
+      },
+      "summary": {
+        "ru": "Архив HRRR; оперативные прогнозы прошлых выпусков. Формат: GRIB2.",
+        "en": "HRRR historical operational forecast; GRIB2. Check historical lead limits and run frequency; no global coverage."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "CONUS / Alaska",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Historical collection from 2014-07-30; Alaska/product coverage differs.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://registry.opendata.aws/noaa-hrrr-pds/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "high",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Check historical lead limits and run frequency; no global coverage. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "jma-gpv-dias-archive",
+      "provider": "JMA / DIAS",
+      "name": {
+        "ru": "JMA GPV — архив JMA / DIAS",
+        "en": "JMA GPV archive — JMA / DIAS"
+      },
+      "summary": {
+        "ru": "Архив JMA GPV; оперативные прогнозы прошлых выпусков. Формат: GRIB2 (verify early products).",
+        "en": "JMA GPV historical operational forecast; GRIB2 (verify early products). DIAS account and dataset licence; select model/date/product in download system. Follow actual returned URLs, not guessed names. Check early files and use terms."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp"
+      ],
+      "coverage": "global / Japan",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Collection from July 2002; per-product GRIB2 dates differ.",
+      "access": {
+        "level": "registration",
+        "auth": "Provider account, accepted terms and credentials as applicable",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https"
+      ],
+      "formats": [
+        "GRIB2 (verify early products)"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://search.diasjp.net/en/dataset/GPV",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://search.diasjp.net/en/dataset/GPV",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "DIAS account and dataset licence; select model/date/product in download system. Follow actual returned URLs, not guessed names. Check early files and use terms. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "eccc-cansips-hindcast",
+      "provider": "ECCC/MSC",
+      "name": {
+        "ru": "CanSIPS — архив ECCC/MSC",
+        "en": "CanSIPS archive — ECCC/MSC"
+      },
+      "summary": {
+        "ru": "Архив CanSIPS; ретроспективные прогнозы. Формат: GRIB2.",
+        "en": "CanSIPS historical hindcast; GRIB2. Directory year/month = issue cycle, not arbitrary hindcast year. Inspect GRIB reference/hindcast dates and monthly leads. GDC metadata does not prove old issues online."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "nwp",
+        "ensemble"
+      ],
+      "coverage": "global",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Hindcast years around 1990–2020 for documented version; issue availability varies.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https"
+      ],
+      "formats": [
+        "GRIB2"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://dd.weather.gc.ca/today/model_cansips/100km/hindcast/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://eccc-msc.github.io/open-data/msc-data/nwp_cansips/readme_cansips-datamart_en/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Directory year/month = issue cycle, not arbitrary hindcast year. Inspect GRIB reference/hindcast dates and monthly leads. GDC metadata does not prove old issues online. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "noaa-mrms-grib2-archive",
+      "provider": "NOAA",
+      "name": {
+        "ru": "MRMS — архив NOAA",
+        "en": "MRMS archive — NOAA"
+      },
+      "summary": {
+        "ru": "Архив MRMS; производные поля наблюдений. Формат: GRIB2.GZ.",
+        "en": "MRMS historical observation derived; GRIB2.GZ. List root region and product, then date prefix; choose observation timestamp and accumulation period. Not forecast."
+      },
+      "official": true,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "radar",
+        "precipitation"
+      ],
+      "coverage": "North America",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "AWS collection since 2020; exact date/product probe.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "formats": [
+        "GRIB2.GZ"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://noaa-mrms-pds.s3.amazonaws.com/",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://registry.opendata.aws/noaa-mrms-pds/",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "List root region and product, then date prefix; choose observation timestamp and accumulation period. Not forecast. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    },
+    {
+      "id": "iem-mrms-grib2-archive",
+      "provider": "Iowa Environmental Mesonet",
+      "name": {
+        "ru": "MRMS — архив Iowa Environmental Mesonet",
+        "en": "MRMS archive — Iowa Environmental Mesonet"
+      },
+      "summary": {
+        "ru": "Архив MRMS; производные поля наблюдений. Формат: GRIB2.GZ (selected).",
+        "en": "MRMS historical observation derived; GRIB2.GZ (selected). Follow MTArchive links to UTC year/month/day and product. Verify edition; legacy Tile2 is not GRIB2."
+      },
+      "official": false,
+      "tier": "secondary",
+      "categories": [
+        "archive",
+        "grib2-archive",
+        "radar",
+        "precipitation"
+      ],
+      "coverage": "North America",
+      "operational": false,
+      "update_cadence": "Dataset and archive dependent",
+      "typical_latency": "Historical access; check provider release schedule",
+      "archive": "Selected products since October 2014; not all old products GRIB2.",
+      "access": {
+        "level": "open",
+        "auth": "Anonymous HTTPS; verify product-specific rights",
+        "terms": "Provider dataset terms and attribution apply; no blanket redistribution permission"
+      },
+      "protocols": [
+        "https"
+      ],
+      "formats": [
+        "GRIB2.GZ (selected)"
+      ],
+      "endpoints": [
+        {
+          "name": "Archive catalogue / endpoint",
+          "url": "https://mesonet.agron.iastate.edu/archive/mrms.php",
+          "protocol": "https",
+          "role": "Historical discovery or payload root; see catalog/grib2-access.json",
+          "healthcheck": false
+        }
+      ],
+      "software": [
+        {
+          "name": "ecCodes",
+          "role": "GRIB edition and message metadata",
+          "url": "https://github.com/ecmwf/eccodes"
+        }
+      ],
+      "documentation": [
+        "https://mesonet.agron.iastate.edu/archive/mrms.php",
+        "https://github.com/f2re/weather_source/blob/main/docs/sources/grib2-archives.md"
+      ],
+      "reliability": "medium",
+      "automation": "medium",
+      "last_verified": "2026-12-11",
+      "notes": {
+        "ru": "Проверять фактические даты, редакцию GRIB и лицензию. Параметры доступа: catalog/grib2-access.json; запуск: examples/python/grib2_archive.py. Не подменять модель, сетку или класс данных.",
+        "en": "Follow MTArchive links to UTC year/month/day and product. Verify edition; legacy Tile2 is not GRIB2. See catalog/grib2-access.json and examples/python/grib2_archive.py."
+      }
+    }
+  ]
+}

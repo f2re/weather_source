@@ -125,3 +125,11 @@ tests/                       тесты каталога и примеров
 ## Численные данные «Электро-Л» / МСУ-ГС
 
 [Параметры доступа, загрузчик HRIT, декодер, проверки FTP/STAC/WIS2](examples/python/elektro_l/README.md) · [Задания агентам](examples/python/elektro_l/AGENTS.md) · [YAML-реестр](catalog/sources/elektro-l.yaml).
+
+## Архивные GRIB2 — данные численных моделей
+
+- [Справочник архивов и команды](docs/sources/grib2-archives.md)
+- [19 машиночитаемых адаптеров](catalog/grib2-access.json) и [самодостаточная инструкция для нейросетей MD2](catalog/grib2-agent.md2)
+- [Python: план, загрузка и поиск WIS2](examples/python/grib2_archive.py), [API CDS/ECDS](examples/python/grib2_api.py)
+
+Начните с `python examples/python/grib2_archive.py list`. Выбирайте модель, тип данных, сетку, даты UTC (init/valid), циклы и сроки; сначала `plan`, затем `fetch` с бюджетом. Не путать архив прогнозов, реанализ, hindcast и reforecast.

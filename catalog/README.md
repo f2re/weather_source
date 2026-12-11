@@ -59,3 +59,7 @@ python scripts/catalog_docs.py --verify
 ## English
 
 The YAML records under `catalog/sources/` are authoritative. JSON/NDJSON, source cards, category pages and `llms.txt` are deterministic generated views and must never be hand-edited independently from the YAML catalogue. Use `scripts/catalog_docs.py` as the public generation/verification interface.
+
+## Архивы GRIB2
+
+`grib2-access.json` — исполняемый реестр параметров доступа (19 адаптеров, IDs связаны с общим каталогом). `sources/grib2-archives.yaml` — основные карточки 16 новых источников; три адаптера используют существующие IDs. `grib2-agent.md2` — автономная инструкция. Для планирования использовать `examples/python/grib2_archive.py`; шаблоны — кандидаты, наличие проверяется при загрузке. Обновлять реестр и MD2 согласованно.

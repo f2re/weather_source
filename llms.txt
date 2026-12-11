@@ -9,6 +9,11 @@ Bilingual operational meteorological data-source knowledge base for humans and A
 - catalog/sources.ndjson — one source record per line
 - catalog/agent-index.json — compact source-selection index
 - catalog/schema.json — JSON Schema for source records
+- catalog/grib2-access.json — historical GRIB2 access registry (19 adapters, date/cycle/lead templates)
+- catalog/grib2-agent.md2 — standalone AI-agent GRIB2 instruction
+- docs/sources/grib2-archives.md — archive guide and WIS2 historical discovery
+- examples/python/grib2_archive.py — list/plan/fetch/discover/download-url
+- examples/python/grib2_api.py — explicit CDS/ECDS requests
 
 ## Human documentation
 - docs/sources/index.ru.md — полный русский каталог
@@ -27,4 +32,4 @@ Bilingual operational meteorological data-source knowledge base for humans and A
 6. Use an independent fallback for critical pipelines.
 7. Do not confuse observed upper-air profiles with NWP model profiles or satellite retrievals.
 
-Catalogue version: 1; sources: 55; reviewed: 2026-12-06
+Catalogue version: 1; sources: 71; reviewed: 2026-12-11

@@ -112,3 +112,11 @@ Repository code and original documentation are licensed under the [MIT License](
 ## Elektro-L MSU-GS numerical data
 
 [Access and ingestion runbook](examples/python/elektro_l/README.md) · [Agent tasks and acceptance criteria](examples/python/elektro_l/AGENTS.md) · [Canonical source records](catalog/sources/elektro-l.yaml). HRIT digital counts and calibrated thermal channels are distinct from rendered imagery; official UFD L1 access remains unverified.
+
+## Historical GRIB2 archives / NWP
+
+- [Archive guide and CLI examples](docs/sources/grib2-archives.md)
+- [Machine-readable access registry](catalog/grib2-access.json) and [standalone AI instruction (MD2)](catalog/grib2-agent.md2)
+- [Python downloader / planner / WIS2 discovery](examples/python/grib2_archive.py), [CDS/ECDS API client](examples/python/grib2_api.py)
+
+For historical NWP, select model, data kind, grid, UTC init or valid dates, cycles and leads. Start with `python examples/python/grib2_archive.py list`; use `plan` before bounded `fetch`. Never treat WIS2 Global Cache as a multi-year archive.

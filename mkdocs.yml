@@ -35,6 +35,7 @@ nav:
       - Русский каталог: sources/index.ru.md
       - English catalogue: sources/index.en.md
   - Guides / Руководства:
+      - Архивы GRIB2 / GRIB2 archives: sources/grib2-archives.md
       - WMO WIS2: sources/wmo-wis2.md
       - Аэрология / Aerology: sources/aerology.md
       - NOAA observations: sources/noaa-observations.md
