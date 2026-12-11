@@ -86,6 +86,8 @@ def open_https(url):
 
 def probe(url):
     """HEAD only. A 403/405 or no length is inconclusive, not absence."""
+    if urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
+        raise ValueError("HTTPS URL required")
     try:
         with urlopen(Request(url, method="HEAD", headers={"User-Agent":"weather-source-grib2/1.0","Accept-Encoding":"identity"}), timeout=30) as response:
             return int(response.headers["Content-Length"]) if response.headers.get("Content-Length") else None
@@ -196,6 +198,61 @@ def discover(query, pages, root):
         url = urljoin(url,nxt)
     print("page limit reached; search may be incomplete",file=sys.stderr)
 
+
+def object_listing(root, prefix, pages):
+    """Anonymous S3 ListObjectsV2; no payload downloads."""
+    from xml.etree import ElementTree
+    from urllib.parse import quote
+    if not prefix or prefix.startswith("/") or not 1 <= pages <= 50:
+        raise ValueError("nonempty prefix and 1..50 pages required")
+    token = None
+    for _ in range(pages):
+        params = {"list-type":"2","prefix":prefix,"max-keys":1000}
+        if token:
+            params["continuation-token"] = token
+        with open_https(root.rstrip("/")+"/?"+urlencode(params)) as response:
+            data = response.read(20*CHUNK+1)
+        if len(data)>20*CHUNK:
+            raise ValueError("object listing exceeds limit")
+        doc = ElementTree.fromstring(data)
+        for node in doc.findall("{*}Contents"):
+            key=node.findtext("{*}Key")
+            if key is None or not key.startswith(prefix):
+                raise ValueError("unexpected S3 key")
+            yield {"key":key,"bytes":int(node.findtext("{*}Size")),"modified":node.findtext("{*}LastModified"),"url":root.rstrip("/")+"/"+quote(key,safe="/")}
+        if doc.findtext("{*}IsTruncated")!="true":
+            return
+        nxt=doc.findtext("{*}NextContinuationToken")
+        if not nxt or nxt==token:
+            raise ValueError("invalid S3 continuation")
+        token=nxt
+    print("page limit reached; listing may be incomplete",file=sys.stderr)
+
+def html_links(url, contains):
+    """List actual HTTPS hrefs; no recursive crawling or auth bypass."""
+    from html.parser import HTMLParser
+    class Parser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.links=set()
+        def handle_starttag(self,tag,attrs):
+            if tag=="a":
+                href=dict(attrs).get("href")
+                if href:
+                    self.links.add(href)
+    with open_https(url) as response:
+        base=response.geturl()
+        raw=response.read(20*CHUNK+1)
+    if len(raw)>20*CHUNK:
+        raise ValueError("HTML listing exceeds limit")
+    p=Parser()
+    p.feed(raw.decode("utf-8",errors="replace"))
+    for href in sorted(p.links):
+        link=urljoin(base,href)
+        if urlsplit(link).scheme=="https" and contains.lower() in link.lower():
+            yield {"url":link,"same_host":urlsplit(link).netloc==urlsplit(base).netloc}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command",required=True)
@@ -219,6 +276,13 @@ def main():
     p.add_argument("--out",type=Path,default=Path("weather_data"))
     p.add_argument("--max-gib",type=float,default=5)
     p.add_argument("--max-unpacked-gib",type=float,default=20)
+    p = sub.add_parser("objects", help="anonymous S3 ListObjectsV2")
+    p.add_argument("--source",required=True)
+    p.add_argument("--prefix",required=True)
+    p.add_argument("--pages",type=int,default=3)
+    p = sub.add_parser("links", help="actual HTML catalogue hrefs")
+    p.add_argument("--url",required=True)
+    p.add_argument("--contains",required=True)
     p = sub.add_parser("discover")
     p.add_argument("--query",required=True)
     p.add_argument("--pages",type=int,default=3)
@@ -227,6 +291,18 @@ def main():
     try:
         if a.command=="list":
             print(json.dumps(list(registry().values()),ensure_ascii=False,indent=2)); return 0
+        if a.command=="objects":
+            source=registry()[a.source]
+            root=source.get("object_root",source["url"])
+            if ".s3." not in urlsplit(root).hostname:
+                raise ValueError("source is not an S3 bucket root")
+            for row in object_listing(root,a.prefix,a.pages):
+                print(json.dumps(row,ensure_ascii=False))
+            return 0
+        if a.command=="links":
+            for row in html_links(a.url,a.contains):
+                print(json.dumps(row,ensure_ascii=False))
+            return 0
         if a.command=="discover":
             discover(a.query,a.pages,a.root); return 0
         if a.command=="download-url":

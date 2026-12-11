@@ -133,3 +133,5 @@ tests/                       тесты каталога и примеров
 - [Python: план, загрузка и поиск WIS2](examples/python/grib2_archive.py), [API CDS/ECDS](examples/python/grib2_api.py)
 
 Начните с `python examples/python/grib2_archive.py list`. Выбирайте модель, тип данных, сетку, даты UTC (init/valid), циклы и сроки; сначала `plan`, затем `fetch` с бюджетом. Не путать архив прогнозов, реанализ, hindcast и reforecast.
+
+[Выборка GRIB2 по параметрам, уровням и времени](examples/python/grib2_select.py) сохраняет оригинальные сообщения. Подкоманды `objects` / `links` позволяют получить фактические ключи объектов и ссылки перед загрузкой.

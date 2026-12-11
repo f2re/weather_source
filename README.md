@@ -120,3 +120,5 @@ Repository code and original documentation are licensed under the [MIT License](
 - [Python downloader / planner / WIS2 discovery](examples/python/grib2_archive.py), [CDS/ECDS API client](examples/python/grib2_api.py)
 
 For historical NWP, select model, data kind, grid, UTC init or valid dates, cycles and leads. Start with `python examples/python/grib2_archive.py list`; use `plan` before bounded `fetch`. Never treat WIS2 Global Cache as a multi-year archive.
+
+[GRIB2 message selector](examples/python/grib2_select.py) preserves original messages and filters variable, level, member and time; `objects` / `links` resolve actual archive objects before downloads.

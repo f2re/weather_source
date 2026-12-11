@@ -520,5 +520,54 @@
       "note": "Search q=GRIB2, archive, hindcast, reforecast, model; inspect extent, links, rights and archive endpoint. MQTT gives new notifications, not arbitrary historical queries.",
       "auth": "open"
     }
-  ]
+  ],
+  "cli": {
+    "entry": "examples/python/grib2_archive.py",
+    "commands": [
+      "list",
+      "plan",
+      "fetch",
+      "download-url",
+      "discover",
+      "objects",
+      "links"
+    ],
+    "selection": "examples/python/grib2_select.py",
+    "provider_api": "examples/python/grib2_api.py",
+    "date_format": "YYYY-MM-DD",
+    "example": {
+      "source": "noaa-gfs-s3-archive",
+      "start": "2024-06-01",
+      "end": "2024-06-02",
+      "basis": "init",
+      "cycles": [
+        0,
+        12
+      ],
+      "leads": [
+        0,
+        24
+      ],
+      "options": {
+        "resolution": "0p25"
+      },
+      "max_gib": 2,
+      "output": "weather_data"
+    },
+    "selection_example": {
+      "shortName": [
+        "t",
+        "u",
+        "v"
+      ],
+      "typeOfLevel": [
+        "isobaricInhPa"
+      ],
+      "level": [
+        500,
+        850
+      ]
+    },
+    "notes": "Translate request into explicit CLI flags; no model substitution or inferred API request. Check actual coverage, type and meteorological metadata."
+  }
 }

@@ -98,3 +98,5 @@ Start with `catalog/agent-index.json`, resolve the selected `id` in `catalog/sou
 ## Архивные GRIB2 / Historical GRIB2
 
 При запросе исторических сеточных полей начать с `catalog/grib2-access.json` (19 адаптеров), `catalog/grib2-agent.md2` (автономная инструкция), `docs/sources/grib2-archives.md` (справка), `examples/python/grib2_archive.py` (list/plan/fetch/discover/download-url) и `examples/python/grib2_api.py` (CDS/ECDS). В общем каталоге фильтр `grib2-archive`. Различать init/valid UTC, lead, reanalysis, hindcast, reforecast и operational_forecast; не подменять модель/сетку/тип. Сначала план, затем ограниченная загрузка, проверка edition=2, декодирование ecCodes и manifest. WIS2 GDC ищет архив поставщика, Cache не гарантирует историю.
+
+Для инвентаризации объектов используйте `grib2_archive.py objects` / `links`; для выбора переменных, уровней, сроков и членов ансамбля — `examples/python/grib2_select.py` с точными ключами ecCodes. Сначала проверять список сообщений; не перекодировать и не заменять поле.

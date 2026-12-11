@@ -79,3 +79,18 @@ grib_copy -w edition=2,shortName=t,typeOfLevel=isobaricInhPa,level=850 result.gr
 Для .bz2/.gz сначала распаковать копию с лимитом места. Для регулярной сетки и bbox допускается wgrib2 -small_grib (запад:восток юг:север); координатная система, crossing antimeridian и сетка проверяются отдельно. Для NOAA .idx можно использовать диапазоны байтов от offset до next_offset-1 с HTTP 206, но проверять все сообщения и не считать совпадение по строке доказательством нужного поля. Скрипт fetch скачивает целые объекты, не обещает серверный subset. Сохраняйте raw, SHA256, init/valid, lead, источник и отсутствующие сроки; проверяйте фактические параметры и уровни, в том числе accumulation/ensemble. Не подменяйте GRIB2 картинкой или NetCDF.
 
 **English:** choose data kind and grid before date/cycle/lead; plan, then fetch bounded files or resolve actual catalogue URLs. GDC discovers metadata, never provides guaranteed historical replay. Explicit API request JSON is required for account datasets. Inspect decoded meteorological keys after structural validation. Documentation reviewed 2026-12-11; live availability is not guaranteed.
+
+### 7. Листинг и точная выборка полей
+
+```bash
+# Получить реальные ключи и размеры, а не угадывать имена.
+python examples/python/grib2_archive.py objects --source noaa-gfs-s3-archive --prefix gfs.20240601/00/atmos/ --pages 2
+python examples/python/grib2_archive.py objects --source noaa-gefs-reforecast --prefix GEFSv12/reforecast/2019/2019010100/ --pages 2
+python examples/python/grib2_archive.py objects --source ecmwf-aws-forecast-archive --prefix 20240601/00z/ --pages 2
+python examples/python/grib2_archive.py links --url 'https://opendata.dwd.de/weather/nwp/icon-eu/grib/00/t_2m/' --contains grib2.bz2
+# Оригинальные сообщения без перекодирования (pip install eccodes).
+python examples/python/grib2_select.py input.grib2 --match shortName=t,u,v --match typeOfLevel=isobaricInhPa --match level=500,850 --out selected.grib2
+python examples/python/grib2_select.py input.grib2 --match validityDate=20240602 --match validityTime=0,1200 --out valid.grib2
+```
+
+S3 objects принимает префикс, выводит JSONL (ключ, размер, URL, время изменения); пагинация ограничена. HTML links фильтрует реальные href, отмечает переход на другой host; это не рекурсивный crawler и не авторизация. Проверять ссылки и условия доступа. grib2_select.py принимает .bz2/.gz и несколько файлов; AND между GRIB-ключами, OR между значениями. Использовать точные значения ecCodes (shortName, paramId, typeOfLevel, level, dataDate, dataTime, validityDate, validityTime, stepRange, number). Не выполняется интерполяция или географическая обрезка. Для area используйте отдельный проверенный инструмент с учётом сетки и долготы.

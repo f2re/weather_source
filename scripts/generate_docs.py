@@ -519,6 +519,7 @@ def render_llms(sources: list[dict[str, Any]], index: dict[str, Any]) -> str:
         "- docs/sources/grib2-archives.md — archive guide and WIS2 historical discovery",
         "- examples/python/grib2_archive.py — list/plan/fetch/discover/download-url",
         "- examples/python/grib2_api.py — explicit CDS/ECDS requests",
+        "- examples/python/grib2_select.py — select original messages by variable, level, member and time",
         "",
         "## Human documentation",
         "- docs/sources/index.ru.md — полный русский каталог",

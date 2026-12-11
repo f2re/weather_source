@@ -27,3 +27,6 @@ System packages may be required for native ecCodes/netCDF/HDF support depending 
 - `python/grib2_archive.py` — offline plan, bounded full-file downloads, structural GRIB2 validation, manifest, WIS2 GDC pagination.
 - `python/grib2_api.py` — explicit small CDS/ECDS requests (optional cdsapi).
 - See [archive guide](../docs/sources/grib2-archives.md) and [registry](../catalog/grib2-access.json).
+
+- `python/grib2_select.py` — filter GRIB2 messages by decoded ecCodes keys while preserving original bytes; supports bz2/gz.
+- `python/grib2_archive.py objects` and `links` — list actual archive objects/hrefs without downloading their binary payloads.

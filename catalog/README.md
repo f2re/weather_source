@@ -63,3 +63,5 @@ The YAML records under `catalog/sources/` are authoritative. JSON/NDJSON, source
 ## Архивы GRIB2
 
 `grib2-access.json` — исполняемый реестр параметров доступа (19 адаптеров, IDs связаны с общим каталогом). `sources/grib2-archives.yaml` — основные карточки 16 новых источников; три адаптера используют существующие IDs. `grib2-agent.md2` — автономная инструкция. Для планирования использовать `examples/python/grib2_archive.py`; шаблоны — кандидаты, наличие проверяется при загрузке. Обновлять реестр и MD2 согласованно.
+
+CLI `objects`/`links` lists actual archive files; `examples/python/grib2_select.py` filters raw messages after download. Registry `cli` contains an explicit request example; the MD2 embeds the same JSON and tests verify their equality.
